@@ -68,16 +68,16 @@ After I2, mechanical and electrical consume the accepted room set. Repeat I4–I
 | I11 | Final lighting validation from PDF printouts | Agent prepares, project lead accepts | `lighting-design-validation` | Findings and **M4 Lighting validated** |
 | I12 | Build the COMcheck project from spaces, fixtures and controls using the existing automation | Agent | `comcheck-project-build` | COMcheck project and **M5 COMcheck built** |
 
-## LV-derived lighting producer gates
+## Lighting producer gates
 
-The [M1/M2 intake playbooks](phase-1-intake-process-map-v0.2.md) cover room identification and source lighting intake. The M3 lighting reviews follow from the reviewed records. Record each gate with its own outputs, scope and review evidence. The MEP M1–M6 IDs continue to track the lifecycle milestones.
+The [M1/M2 intake playbooks](phase-1-intake-process-map-v0.2.md) cover room identification and source lighting intake. Use [M3 Pass A](processes/room-energy-code-analysis-v0.1.md) for classification and applicable requirements and [Pass B](processes/lighting-zone-manifest-v0.1.md) for functional groups and daylight review. Record each gate with its own outputs, scope and review evidence. The MEP M1–M6 IDs continue to track the lifecycle milestones.
 
 | Producer | Intake or analysis gate | MEP step and gate evidence |
 | --- | --- | --- |
 | [Room Manifest](processes/room-manifest-v0.1.md) | M1 room inventory | I2 / M3. Reconciled Space IDs, governing source and revision, accepted scope and reviewed boundaries or explicit findings. |
 | [Light Point Manifest](processes/light-point-manifest-v0.1.md) | M1 preliminary observation and names. M2 fixture schedule and takeoff reconciliation. | Begin with I2 observations and anchors. At I6 reconcile the schedule, types, physical occurrences, room/type counts and source controls. Preserve approved names and IDs. |
-| [Room-to-Energy-Code Analysis](processes/room-energy-code-analysis-v0.1.md) | LV M3 Pass A classification and applicable requirements | I3–I4 establish the code basis and review classification, applicability and exceptions per Space. I8 verifies the design inputs and closes or carries code findings. |
-| [Lighting Zone and Subzone Manifests](processes/lighting-zone-manifest-v0.1.md) | LV M3 Pass B source/code/daylight screening and functional zone reconciliation | I5 starts functional and daylight geometry. I6–I8 reconcile Light Points, schedule watts and control evidence into approved leaf membership and daylight areas. Return after affected design changes. |
+| [Room-to-Energy-Code Analysis](processes/room-energy-code-analysis-v0.1.md) | M3 Pass A classification and applicable requirements | I3–I4 establish the code basis and review classification, applicability and exceptions per Space. I8 verifies the design inputs and closes or carries code findings. |
+| [Lighting Zone and Subzone Manifests](processes/lighting-zone-manifest-v0.1.md) | M3 Pass B source/code/daylight screening and functional zone reconciliation | I5 starts functional and daylight geometry. I6–I8 reconcile Light Points, schedule watts and control evidence into approved leaf membership and daylight areas. Return after affected design changes. |
 
 The four outputs feed [I11 lighting QC and I12 COMcheck](../interfaces/lighting-manifest-exchange.md) and the placement evidence at I9. The [COMcheck build process](processes/comcheck-project-build-v0.1.md) governs project import and updates. LV M4 channel and controller allocation remains in the LV package.
 

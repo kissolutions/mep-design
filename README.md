@@ -10,7 +10,7 @@
 | [Skill inventory](docs/design-playbooks/skill-inventory.md) | Find all 21 proposed skills, their status and the LV go-bys. |
 | [M1/M2 intake playbooks](docs/design-playbooks/phase-1-intake-process-map-v0.2.md) | Run room inventory, Light Point intake and source fixture reconciliation. |
 | [Room Manifest](docs/design-playbooks/processes/room-manifest-v0.1.md) | Use Revit IFC or architectural PDF markup to load the shared Space schema. |
-| [Lighting producer gates](docs/design-playbooks/mep-design-lifecycle.md#lv-derived-lighting-producer-gates) | Follow the LV-derived Room Manifest, Light Point Manifest, room-to-energy-code analysis and zone/subzone analysis. |
+| [Lighting producer gates](docs/design-playbooks/mep-design-lifecycle.md#lighting-producer-gates) | Follow the LV-derived Room Manifest, Light Point Manifest, room-to-energy-code analysis and zone/subzone analysis. |
 | [Lighting manifest exchange](docs/interfaces/lighting-manifest-exchange.md) | Run the shared handoff for lighting QC and COMcheck. |
 | [Open decisions](docs/governance-and-doctrine/open-decisions.md) | Review the IFC export choices and the seven room-intake decisions. |
 | [Discipline handoffs](docs/interfaces/discipline-handoffs.md) | Trace room, fixture, zone, equipment, COMcheck and heat-load work products. |

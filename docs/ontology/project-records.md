@@ -23,7 +23,7 @@ The proposed companion uses the stable Space ID and stores source model and expo
 ## Fixture, zone and equipment records
 
 - **Fixture type and instances.** Preserve schedule evidence and stable fixture identities. Record the governing PDF, DXF or Revit instance source per scope and pin the fixture schedule revision used for wattage.
-- **Zones and subzones.** Keep stable zone IDs, Space memberships, parent/child relations, explicit control requirements, evidence and registered subzone geometry. Use the pinned LV rules for reviewed multi-room zones and parent/child membership. Carry initial geometry without fixtures. Then associate fixture evidence for checks and connect devices through the zone/control relationships.
+- **Zones and subzones.** Keep stable zone IDs, Space memberships, parent/child relations, explicit control requirements, evidence and registered subzone geometry. Use the [zone and subzone review rules](../design-playbooks/processes/lighting-zone-manifest-v0.1.md) for reviewed multi-room zones and parent/child membership. Carry initial geometry without fixtures. Then associate fixture evidence for checks and connect devices through the zone/control relationships.
 - **Equipment.** Preserve the source occurrence or family/block identity, tag, scope, quantity, datasheet references and schedule revision. Record electrical, plumbing and heat-load information with provenance. Use SCHED ED and its established calculations for the equipment heat-load basis.
 - **Findings and decisions.** Record conflicting input values and revisions, affected records, downstream effect, responsible party, disposition and decision authority. Unknown values stay unresolved.
 

@@ -6,7 +6,7 @@ page_status: draft
 
 # Lighting manifest exchange
 
-Use this versioned exchange to carry reviewed room, code, zone, daylight and fixture records from project storage to lighting QC and COMcheck. It also retains frame and anchor references for future CAD automation. Start with the [four producer gates](../design-playbooks/mep-design-lifecycle.md#lv-derived-lighting-producer-gates).
+Use this versioned exchange to carry reviewed room, code, zone, daylight and fixture records from project storage to lighting QC and COMcheck. It also retains frame and anchor references for future CAD automation. Start with the [four producer gates](../design-playbooks/mep-design-lifecycle.md#lighting-producer-gates).
 
 ## Assemble the exchange
 
@@ -14,11 +14,11 @@ Generate or assemble one JSON exchange conforming to the [v0.1 schema](../../sch
 
 | Exchange records | Source and mapping |
 | --- | --- |
-| `spaces[]` | LV `spaces[].id` or the stable OIL **Room ID**. Keep the source room number separate. Carry name, level, scope, reviewed floor area/basis, energy-code use, evidence and review reference. LV `inventory_only` maps to the reviewed inventory disposition. Reference geometry from the room-geometry companion. |
+| `spaces[]` | `spaces[].id` or the stable OIL **Room ID**. Keep the source room number separate. Carry name, level, scope, reviewed floor area/basis, energy-code use, evidence and review reference. `inventory_only` maps to the reviewed inventory disposition. Reference geometry from the room-geometry companion. |
 | `room_code_analysis[]` | Reviewed Pass A record per Space. Carry daylight disposition and each applicable function's requirement, source condition, review result and evidence. Retain the full requirements matrix in the project. |
-| `zones[]` | LV `light_zones[]` ID, label, label mode and `parent_zone_id`. Invert LV Space `light_zone_ids` references and include children's served Spaces in parent scope. Retain reviewed shared-room membership with its authorizing decision. Copy applicable control-area basis and narrative separately from fixture wattage. |
-| `daylight_areas[]` | LV subzone register `daylight_areas[]`, its review disposition, and registered polygons if available. Use `light_ids` to map to fixture occurrence IDs. Preserve uncertainty about geometry and controls. |
-| `fixtures[]` | LV Light Point ID and leaf ownership, DXF block instance identity, Revit fixture instance identity, or a reviewed OIL count-group ID. Preserve approved Light Point names, labels, observation IDs and review references for display overrides. A physical instance has quantity 1. Pending M2 type reconciliation, a provisional Light Point may carry a null fixture type and unknown watts. A reviewed count group can stand in for several equivalent instances. Qualify source object IDs by their document/model and identity so repeated views resolve to the same occurrence. |
+| `zones[]` | Functional zone ID, label, label mode and `parent_zone_id`. Invert Space `light_zone_ids` references and include children's served Spaces in parent scope. Retain reviewed shared-room membership with its authorizing decision. Copy applicable control-area basis and narrative separately from fixture wattage. |
+| `daylight_areas[]` | [Subzone review register](../design-playbooks/m3-subzone-extraction-v0.1.md) `daylight_areas[]`, its review disposition, and registered polygons if available. Use `light_ids` to map to fixture occurrence IDs. Preserve uncertainty about geometry and controls. |
+| `fixtures[]` | Light Point ID and leaf ownership, DXF block instance identity, Revit fixture instance identity, or a reviewed OIL count-group ID. Preserve approved Light Point names, labels, observation IDs and review references for display overrides. A physical instance has quantity 1. Pending M2 type reconciliation, a provisional Light Point may carry a null fixture type and unknown watts. A reviewed count group can stand in for several equivalent instances. Qualify source object IDs by their document/model and identity so repeated views resolve to the same occurrence. |
 | `fixture_types[]` | Governing lighting schedule identity, mark and planned connected watts per fixture. Keep scope exclusions separate. Carry source versus selected watts in the source records and select the reviewed basis explicitly. |
 | `frames[]`, `geometry` and `anchor` | Frame ID, served level, units, origin, axes and registration evidence. Geometry carries outer and inner rings in the named frame. Keep raw-source coordinates and verified transforms in the project geometry records. A footprint can have pieces on separate served levels. |
 | `comcheck` | The OIL **COMcheck** project settings and reviewed mapping profile, with Building Area records and exact activity enum per included Space. Keep external project/record IDs in the target-project mapping retained in the OIL. |

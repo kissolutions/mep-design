@@ -11,7 +11,7 @@ decision_axes: [functional_grouping, daylight_geometry, fixture_membership, revi
 
 # Lighting zone and subzone manifests
 
-Invoke at I4–I5, add fixture evidence at I6, review at I7–I8, and repeat I5 onward for affected lighting changes. This transfer takes the LV room and functional zoning rules into MEP. A functional zone corresponds to independent behavior. Daylight areas can intersect those functional zones.
+Invoke at I4–I5, add fixture evidence at I6, review at I7–I8, and repeat I5 onward for affected lighting changes. This is M3 Pass B. A functional zone corresponds to independent behavior. Daylight areas can intersect those functional zones.
 
 ## Code starting point and source intent
 
@@ -19,11 +19,11 @@ Invoke at I4–I5, add fixture evidence at I6, review at I7–I8, and repeat I5 
 2. Create stable functional zone IDs and explicit served Space IDs. Whole-room zones use one Space and can use the room name for display. Named zones may span rooms or levels where common operation and independent-control requirements are reviewed. Record the named exception and served level context. Open-office occupancy clusters can be child zones. Preserve independent child operation and parent common/manual or aggregate behavior. The parent derives its fixture membership and has zero direct fixtures. Each physical fixture has one primary Space and one functional leaf.
 3. Draw required occupancy or independent-control geometry in the registered room frame. Store daylight areas separately with their own geometry, side/top basis, daylight screen and fixture membership; they can cross leaves and do not create duplicate physical load. Retain time-switch/override scope as applicable to functional zones. Keep preliminary control locations and geometry evidence distinct from verified device coverage and final placement. Geometry and findings are valid before any fixture design exists.
 
-## Source screening and subzone review · LV M3 Pass B
+## Source screening and subzone review
 
-Check availability of the governing electrical lighting plan separately from completeness of its source control intent. Use the source/control cues below and retain source locator, confidence, finding and disposition for each. Missing evidence keeps the affected source review provisional.
+Record [source readiness](../m3-source-readiness-v0.1.md) separately from completeness of controls intent. Use the full [detection and extraction procedure](../lighting-subzone-detection-extraction-v0.1.md) and [CSV and markup workflow](../m3-subzone-extraction-v0.1.md). Keep missing evidence and affected design conclusions provisional.
 
-| LV cue | MEP review |
+| Detection cue | Review |
 | --- | --- |
 | SZ-01 · controls at separate doors | Check multiway switching before proposing separate groups. |
 | SZ-02 · adjacent switches/dimmers | Compare legend, labels and controlled fixture evidence. |
@@ -33,7 +33,7 @@ Check availability of the governing electrical lighting plan separately from com
 | SZ-06 · code-required independent areas | Record the edition, rule, calculation and zone/geometry basis. |
 | SZ-07 · daylight response | Reconcile independent daylight extents and affected fixture IDs. |
 
-Both geometry-first and source-fixture-first observations converge on one review. For flagged Spaces, keep one review row per Light Point with locked Space and Light Point IDs, exact fixture mark, candidate leaf label, source evidence and owner comment. Review label and comment edits against the original register revision. Assign lowercase display labels by room where useful and retain stable zone IDs. Leave an unresolved point unassigned until reviewed. A resolved single-zone Space needs no artificial child.
+Both geometry-first and source-fixture-first observations converge on one review. For flagged Spaces, keep one review row per Light Point with locked Space and Light Point IDs, exact fixture mark, candidate leaf label, source evidence and owner comment. Review label and comment edits against the original register revision. Use lowercase sequential display labels per flagged Space and retain stable zone IDs. Keep an unresolved point in the scratch `Unzoned` set until reviewed. A resolved single-zone Space needs no artificial child.
 
 ## Fixture and device evidence
 
@@ -45,15 +45,4 @@ Both geometry-first and source-fixture-first observations converge on one review
 
 Issue the zone manifest and subzone analysis with stable parent/leaf and daylight IDs, served Spaces, registered geometry, source/code/daylight findings, control behavior, fixture/leaf assignments, daylight membership, quantities and watts. Carry the in-scope acceptance decision and basis revisions. Check fixture-to-leaf membership independently from daylight membership and preserve unassigned items until they are accepted or explicitly held.
 
-For an LV-shaped input, the pinned `generators.subzone_review` owner CSV workflow remains available in LV. Preserve earlier accepted IDs and review only affected scope when changes arrive. Use the MEP exchange for code/QC/CAD consumers.
-
-## LV carryover
-
-| LV source | MEP use |
-| --- | --- |
-| [Space and Light Point identity](https://github.com/kissolutions/lv-lighting-design/blob/93683d3290fc9edbd621797d557ffe08be22f807/docs/design-playbooks/m2-fixture-numbering.md) | Preserve Space and Light Point IDs and keep display labels editable. |
-| [Zone hierarchy](https://github.com/kissolutions/lv-lighting-design/blob/93683d3290fc9edbd621797d557ffe08be22f807/docs/ontology/canonical-model/zone-hierarchy-v0.7.md) and [room-to-zone rules](https://github.com/kissolutions/lv-lighting-design/blob/93683d3290fc9edbd621797d557ffe08be22f807/docs/ontology/canonical-model/lv-light-zone.md) | Derive parent membership, keep reviewed named shared zones and keep fixture loads physically unique. |
-| [Subzone review](https://github.com/kissolutions/lv-lighting-design/blob/93683d3290fc9edbd621797d557ffe08be22f807/docs/design-playbooks/m3-subzone-extraction-v0.1.md) | Retain source/code/daylight screening, evidence, uncertainty, accepted membership and selective re-review. PDF anchors need explicit origin, page and view registration. |
-| [Device placement](https://github.com/kissolutions/lv-lighting-design/blob/93683d3290fc9edbd621797d557ffe08be22f807/docs/design-playbooks/milestone-review-packages.md#wall-control-and-sensor-location-priority) | Adopt source-position priority and human-reviewed fallbacks for native CAD/Revit placement. |
-
-The [manifest exchange](../../interfaces/lighting-manifest-exchange.md) carries the consumer-facing data. LV channel and controller allocations belong to their original design model. MEP PDFs serve review and QC. Final designs are native CAD or Revit.
+Use the [subzone review schema](../../../schemas/subzone-review-v0.1.schema.json) for the companion register and the [lighting manifest exchange](../../interfaces/lighting-manifest-exchange.md) for the approved memberships, documented findings and downstream QC data. Reopen affected membership and dependent sequence decisions when source, model, code or daylight evidence changes. Preserve the original M2 point identities and accepted evidence.
