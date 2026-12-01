@@ -9,6 +9,8 @@
 | [MEP Design lifecycle](docs/design-playbooks/mep-design-lifecycle.md) | Run S1–S13, I1–I12, E1–E6 and V1–V2. Find the six milestone gates. |
 | [Skill inventory](docs/design-playbooks/skill-inventory.md) | Find all 21 proposed skills, their status and the LV go-bys. |
 | [Revit space intake](docs/design-playbooks/processes/revit-space-intake-v0.1.md) | Prepare the first IFC room-geometry pilot and understand how the PDF and IFC paths converge. |
+| [Lighting producer gates](docs/design-playbooks/mep-design-lifecycle.md#lv-derived-lighting-producer-gates) | Follow the LV-derived Room Manifest, Light Point Manifest, room-to-energy-code analysis and zone/subzone analysis. |
+| [Lighting manifest exchange](docs/interfaces/lighting-manifest-exchange.md) | Run the shared handoff for lighting QC and COMcheck. |
 | [Open decisions](docs/governance-and-doctrine/open-decisions.md) | Review the IFC export choices and the seven room-intake decisions. |
 | [Discipline handoffs](docs/interfaces/discipline-handoffs.md) | Trace room, fixture, zone, equipment, COMcheck and heat-load work products. |
 | [Project data space and templates](templates/project-data/README.md) | Start an archivable working set in approved project storage. |

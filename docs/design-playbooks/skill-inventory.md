@@ -6,7 +6,7 @@ page_status: draft
 
 # Proposed skill inventory
 
-The 21 names and maturity labels are proposals. The maturity column describes the cited source implementation. This repository contains the Revit room-intake draft, a lifecycle and handoff contracts. The references below support future extraction and validation.
+The 21 names and maturity labels are proposals. The maturity column describes the cited source implementation. This repository contains the [four lighting producer gates](mep-design-lifecycle.md#lv-derived-lighting-producer-gates) and the [COMcheck build](processes/comcheck-project-build-v0.1.md) procedure, with a shared [manifest exchange and offline handoff](../interfaces/lighting-manifest-exchange.md). The inventory retains the source maturity for each proposed skill.
 
 Thirteen skills are new, four have partial LV go-bys, one has existing LV functionality with a proposed transfer, one uses existing COMcheck automation and two stay manual.
 

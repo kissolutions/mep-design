@@ -68,6 +68,19 @@ After I2, mechanical and electrical consume the accepted room set. Repeat I4–I
 | I11 | Final lighting validation from PDF printouts | Agent prepares, project lead accepts | `lighting-design-validation` | Findings and **M4 Lighting validated** |
 | I12 | Build the COMcheck project from spaces, fixtures and controls using the existing automation | Agent | `comcheck-project-build` | COMcheck project and **M5 COMcheck built** |
 
+## LV-derived lighting producer gates
+
+The [LV workflow milestones](https://github.com/kissolutions/lv-lighting-design/blob/93683d3290fc9edbd621797d557ffe08be22f807/docs/design-playbooks/lv-project-workflow-and-readiness.md#milestone-review-points) supply the methods below. Record each gate with its own outputs, scope and review evidence. The MEP M1–M6 IDs continue to track the lifecycle milestones.
+
+| Producer | LV source | MEP step and gate evidence |
+| --- | --- | --- |
+| [Room Manifest](processes/room-manifest-v0.1.md) | LV M1 room inventory | I2 / M3. Reconciled Space IDs, governing source and revision, accepted scope and reviewed boundaries or explicit findings. |
+| [Light Point Manifest](processes/light-point-manifest-v0.1.md) | LV M1 preliminary observation and names. M2 fixture schedule and takeoff reconciliation. | Begin with I2 observations and anchors. At I6 reconcile the schedule, types, physical occurrences, room/type counts and source controls. Preserve approved names and IDs. |
+| [Room-to-Energy-Code Analysis](processes/room-energy-code-analysis-v0.1.md) | LV M3 Pass A classification and applicable requirements | I3–I4 establish the code basis and review classification, applicability and exceptions per Space. I8 verifies the design inputs and closes or carries code findings. |
+| [Lighting Zone and Subzone Manifests](processes/lighting-zone-manifest-v0.1.md) | LV M3 Pass B source/code/daylight screening and functional zone reconciliation | I5 starts functional and daylight geometry. I6–I8 reconcile Light Points, schedule watts and control evidence into approved leaf membership and daylight areas. Return after affected design changes. |
+
+The four outputs feed [I11 lighting QC and I12 COMcheck](../interfaces/lighting-manifest-exchange.md) and the placement evidence at I9. The [COMcheck build process](processes/comcheck-project-build-v0.1.md) governs project import and updates. LV M4 channel and controller allocation remains in the LV package.
+
 ## Equipment schedule (E1 to E6)
 
 This runs alongside lighting and feeds heat loads back to mechanical.

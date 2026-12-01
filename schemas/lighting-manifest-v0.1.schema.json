@@ -1,0 +1,1141 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MEP lighting manifest exchange v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "project_id",
+    "revision",
+    "input_revisions",
+    "sources",
+    "frames",
+    "spaces",
+    "zones",
+    "daylight_areas",
+    "fixture_types",
+    "fixtures"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "project_id": {
+      "$ref": "#/$defs/id"
+    },
+    "revision": {
+      "$ref": "#/$defs/text"
+    },
+    "input_revisions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "room_manifest",
+        "zone_manifest",
+        "fixture_schedule",
+        "fixture_takeoff",
+        "code_basis"
+      ],
+      "properties": {
+        "room_manifest": {
+          "$ref": "#/$defs/text"
+        },
+        "zone_manifest": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/text"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "fixture_schedule": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/text"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "fixture_takeoff": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/text"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "code_basis": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/text"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/source"
+      },
+      "minItems": 1
+    },
+    "frames": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/frame"
+      }
+    },
+    "spaces": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/space"
+      }
+    },
+    "zones": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/zone"
+      }
+    },
+    "daylight_areas": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/daylight_area"
+      }
+    },
+    "fixture_types": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/fixture_type"
+      }
+    },
+    "fixtures": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/fixture"
+      }
+    },
+    "comcheck": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/comcheck"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "room_code_analysis": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/room_code_analysis"
+      }
+    }
+  },
+  "$defs": {
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+    },
+    "source_refs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/id"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "point": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "polygon": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "outer",
+        "holes"
+      ],
+      "properties": {
+        "outer": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/point"
+          },
+          "minItems": 3
+        },
+        "holes": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/point"
+            },
+            "minItems": 3
+          }
+        }
+      }
+    },
+    "geometry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "frame_id",
+        "polygons"
+      ],
+      "properties": {
+        "frame_id": {
+          "$ref": "#/$defs/id"
+        },
+        "polygons": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/polygon"
+          },
+          "minItems": 1
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "locator",
+        "revision"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "locator": {
+          "$ref": "#/$defs/text"
+        },
+        "revision": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "frame": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "level",
+        "units",
+        "origin",
+        "axes",
+        "source_refs",
+        "registration_ref"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "level": {
+          "$ref": "#/$defs/text"
+        },
+        "units": {
+          "enum": [
+            "ft",
+            "in",
+            "m",
+            "mm",
+            "pdf_pt"
+          ]
+        },
+        "origin": {
+          "$ref": "#/$defs/text"
+        },
+        "axes": {
+          "$ref": "#/$defs/text"
+        },
+        "source_refs": {
+          "$ref": "#/$defs/source_refs"
+        },
+        "registration_ref": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/text"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "space": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "room_number",
+        "level",
+        "scope",
+        "area_sq_ft",
+        "area_basis",
+        "energy_code_space_type",
+        "geometry",
+        "source_refs",
+        "review_ref",
+        "fixture_coverage",
+        "fixture_coverage_review_ref"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "room_number": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/text"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "level": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/text"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "scope": {
+          "enum": [
+            "included",
+            "excluded",
+            "inventory_only",
+            "unresolved"
+          ]
+        },
+        "area_sq_ft": {
+          "anyOf": [
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "area_basis": {
+          "enum": [
+            "source_document",
+            "measured",
+            "estimated",
+            "unknown"
+          ]
+        },
+        "energy_code_space_type": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/text"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "geometry": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/geometry"
+          }
+        },
+        "source_refs": {
+          "$ref": "#/$defs/source_refs"
+        },
+        "review_ref": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/text"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "fixture_coverage": {
+          "enum": [
+            "unknown",
+            "complete",
+            "none"
+          ]
+        },
+        "fixture_coverage_review_ref": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/text"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source_label": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/text"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source_room_type": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/text"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "building_code_space_type": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/text"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "building_code_occupancy_group": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/text"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "nested_in": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "area_note": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/text"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "ceiling_height_ft": {
+          "anyOf": [
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "ceiling_height_basis": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/text"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "zone": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "label",
+        "label_mode",
+        "parent_zone_id",
+        "space_ids",
+        "geometry",
+        "source_refs",
+        "review_ref"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/text"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "label_mode": {
+          "enum": [
+            "room",
+            "named"
+          ]
+        },
+        "parent_zone_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "space_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "geometry": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/geometry"
+          }
+        },
+        "source_refs": {
+          "$ref": "#/$defs/source_refs"
+        },
+        "review_ref": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/text"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "control_area_sq_ft": {
+          "anyOf": [
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "control_area_basis": {
+          "enum": [
+            "source_document",
+            "measured",
+            "estimated",
+            "unknown"
+          ]
+        },
+        "requirements": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/text"
+          }
+        },
+        "behavior": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/text"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "occupancy_aggregation": {
+          "enum": [
+            "any_child",
+            "all_children",
+            "other",
+            null
+          ]
+        }
+      }
+    },
+    "daylight_area": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "space_ids",
+        "kind",
+        "fixture_ids",
+        "geometry",
+        "source_refs",
+        "review_ref"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "space_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "kind": {
+          "enum": [
+            "sidelight",
+            "toplight",
+            "unknown"
+          ]
+        },
+        "fixture_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true
+        },
+        "geometry": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/geometry"
+          }
+        },
+        "source_refs": {
+          "$ref": "#/$defs/source_refs"
+        },
+        "review_ref": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/text"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "assessment": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/text"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "fixture_type": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "mark",
+        "watts",
+        "kind",
+        "source_refs",
+        "review_ref"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "mark": {
+          "$ref": "#/$defs/text"
+        },
+        "watts": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "kind": {
+          "enum": [
+            "standard",
+            "track",
+            "unknown"
+          ]
+        },
+        "source_refs": {
+          "$ref": "#/$defs/source_refs"
+        },
+        "review_ref": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/text"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "description": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/text"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "fixture": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "fixture_type_id",
+        "space_id",
+        "zone_id",
+        "quantity",
+        "source_kind",
+        "source_object_id",
+        "source_refs",
+        "review_ref",
+        "comcheck_scope",
+        "comcheck_controls",
+        "comcheck_review_ref"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "fixture_type_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "space_id": {
+          "$ref": "#/$defs/id"
+        },
+        "zone_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "quantity": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "source_kind": {
+          "enum": [
+            "pdf_light_point",
+            "dxf_block",
+            "revit_fixture",
+            "reviewed_count"
+          ]
+        },
+        "source_object_id": {
+          "$ref": "#/$defs/text"
+        },
+        "source_refs": {
+          "$ref": "#/$defs/source_refs"
+        },
+        "review_ref": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/text"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "comcheck_scope": {
+          "enum": [
+            "included",
+            "excluded",
+            "unresolved"
+          ]
+        },
+        "comcheck_controls": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/text"
+              },
+              "uniqueItems": true
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "comcheck_review_ref": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/text"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "anchor": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "frame_id",
+                "xy"
+              ],
+              "properties": {
+                "frame_id": {
+                  "$ref": "#/$defs/id"
+                },
+                "xy": {
+                  "$ref": "#/$defs/point"
+                }
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "observation_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true
+        },
+        "light_point_name": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/text"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "label": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/text"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "label_override_ref": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/text"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "building_area": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "floor_area_sq_ft",
+        "building_type",
+        "source_refs",
+        "review_ref"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "floor_area_sq_ft": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "building_type": {
+          "$ref": "#/$defs/text"
+        },
+        "source_refs": {
+          "$ref": "#/$defs/source_refs"
+        },
+        "review_ref": {
+          "$ref": "#/$defs/text"
+        },
+        "area_reconciliation_ref": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/text"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "space_mapping": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "space_id",
+        "building_area_id",
+        "activity_type",
+        "review_ref"
+      ],
+      "properties": {
+        "space_id": {
+          "$ref": "#/$defs/id"
+        },
+        "building_area_id": {
+          "$ref": "#/$defs/id"
+        },
+        "activity_type": {
+          "$ref": "#/$defs/text"
+        },
+        "review_ref": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "comcheck": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "project_name",
+        "jurisdiction",
+        "code",
+        "edition",
+        "project_type",
+        "lighting_method",
+        "profile_ref",
+        "review_ref",
+        "control_types",
+        "building_areas",
+        "space_mappings"
+      ],
+      "properties": {
+        "project_name": {
+          "$ref": "#/$defs/text"
+        },
+        "jurisdiction": {
+          "$ref": "#/$defs/text"
+        },
+        "code": {
+          "$ref": "#/$defs/text"
+        },
+        "edition": {
+          "$ref": "#/$defs/text"
+        },
+        "project_type": {
+          "$ref": "#/$defs/text"
+        },
+        "lighting_method": {
+          "enum": [
+            "space_by_space",
+            "building_area",
+            "other"
+          ]
+        },
+        "profile_ref": {
+          "$ref": "#/$defs/text"
+        },
+        "review_ref": {
+          "$ref": "#/$defs/text"
+        },
+        "control_types": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/text"
+          },
+          "uniqueItems": true
+        },
+        "building_areas": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/building_area"
+          }
+        },
+        "space_mappings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/space_mapping"
+          }
+        },
+        "mixed_controls_review_ref": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/text"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "room_code_analysis": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "space_id",
+        "daylight_disposition",
+        "functions",
+        "source_refs",
+        "review_ref"
+      ],
+      "properties": {
+        "space_id": {
+          "$ref": "#/$defs/id"
+        },
+        "daylight_disposition": {
+          "enum": [
+            "present",
+            "absent",
+            "unresolved"
+          ]
+        },
+        "functions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/code_function"
+          }
+        },
+        "source_refs": {
+          "$ref": "#/$defs/source_refs"
+        },
+        "review_ref": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/text"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "code_function": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "function",
+        "applicability",
+        "required_behavior",
+        "source_condition",
+        "review_result",
+        "source_refs"
+      ],
+      "properties": {
+        "function": {
+          "$ref": "#/$defs/text"
+        },
+        "applicability": {
+          "enum": [
+            "applies",
+            "exempt",
+            "not_applicable",
+            "unresolved"
+          ]
+        },
+        "required_behavior": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/text"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source_condition": {
+          "enum": [
+            "documented",
+            "ambiguous",
+            "missing",
+            "not_reviewed",
+            "not_applicable"
+          ]
+        },
+        "review_result": {
+          "enum": [
+            "compliant",
+            "deficient",
+            "ambiguous_source",
+            "no_information",
+            "not_reviewed",
+            "not_applicable"
+          ]
+        },
+        "source_refs": {
+          "$ref": "#/$defs/source_refs"
+        }
+      }
+    }
+  }
+}

@@ -14,7 +14,7 @@ At S1 use the established project folder under `KIS Engineering/Projects/<client
 | Project file and source inventory | Start from the [blank index](../../templates/project-data/PROJECT_DATA_INDEX_TEMPLATE.md) or use equivalent existing project registers. Record actual filenames, source revisions, authority, status and archive locations. |
 | OIL | Use the project's approved OIL workbook. Identify the charter, ROOM MANIFEST and COMCHECK inputs and the revision and authority of each. |
 | SCHED LIGHTING and SCHED ED | Use the existing approved workbook templates or the authorized go-by format. Record the template or go-by revision and selected source references. |
-| Room/zone manifests, calculation inputs, findings and handoffs | Include their revisions and source/evidence locations in the working inventory. Record milestone acceptance and open scope explicitly. |
+| Room/zone manifests, calculation inputs, findings and handoffs | Include their revisions and source/evidence locations in the working inventory. Record the [lighting manifest exchange](../interfaces/lighting-manifest-exchange.md) and derived reports with their input revisions. Record milestone acceptance and open scope explicitly. |
 
 ## Controls workbook references
 

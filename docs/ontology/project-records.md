@@ -27,4 +27,6 @@ The proposed companion uses the stable Space ID and stores source model and expo
 - **Equipment.** Preserve the source occurrence or family/block identity, tag, scope, quantity, datasheet references and schedule revision. Record electrical, plumbing and heat-load information with provenance. Use SCHED ED and its established calculations for the equipment heat-load basis.
 - **Findings and decisions.** Record conflicting input values and revisions, affected records, downstream effect, responsible party, disposition and decision authority. Unknown values stay unresolved.
 
+Use the [versioned lighting manifest exchange](../interfaces/lighting-manifest-exchange.md) to project these records for lighting QC and COMcheck.
+
 See the [project data space](../engineering-data/project-data-space.md) for the working and accepted file inventory.

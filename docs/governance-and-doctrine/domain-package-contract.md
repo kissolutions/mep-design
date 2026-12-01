@@ -29,4 +29,4 @@ Use the parent framework's terms and evidence model. Keep MEP process IDs and mi
 
 The producer records the package and process revisions, registered source revisions, authoritative working and accepted output revisions, reviewed scope, and exclusions and unresolved items. A consumer records the input revision it used. Keep a candidate revision alongside the existing accepted revision until the responsible human has disposed of the changes for the affected scope.
 
-The scaffold uses versioned engineering documents and blank starting templates. Executable intake, model authoring, integrations, and production acceptance require separate implementation and validation.
+The scaffold uses versioned engineering documents, blank starting templates and an offline lighting manifest checker and projector. Validate live intake, model authoring and COMcheck adapters against the project evidence before production use.
