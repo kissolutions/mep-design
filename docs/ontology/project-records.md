@@ -12,13 +12,13 @@ Revit IFC and PDF intake converge on the same room record set and use the same e
 
 | Artifact | Role in the draft |
 | --- | --- |
-| Space | Canonical room identity and supported attributes using the existing [LV v0.10 Space contract](https://github.com/kissolutions/lv-lighting-design/blob/93683d3290fc9edbd621797d557ffe08be22f807/schemas/lighting-project-v0.10.schema.json). Light and zone reference lists can be empty before lighting work. |
-| Accepted footprint | Served level and frame with the accepted geometry. The [existing geometry checker](https://github.com/kissolutions/lv-lighting-design/blob/93683d3290fc9edbd621797d557ffe08be22f807/generators/room_geometry_review.py) reads `space_id`, `level`, `frame_id` and a single ring of `vertices`. |
+| Space | Canonical room identity and supported attributes using the existing [Space contract](../../schemas/space.schema.json). Light and zone reference lists can be empty before lighting work. |
+| Accepted footprint | Served level and frame with the accepted geometry. Use `space_id`, `level`, `frame_id` and `vertices` for compatible single-ring review geometry. Retain full loops separately. |
 | Room geometry companion | Proposed canonical home for fields outside the strict Space schema. Schema deferred until the IFC pilot. |
 | OIL ROOM MANIFEST | Proposed derived spreadsheet view with one row per Space, subject to the [spreadsheet authority decision](../governance-and-doctrine/open-decisions.md#seven-revit-room-intake-decisions-from-tab-1) |
 | Review evidence | Schedule match, sheet overlay, explicit exceptions and scope-limited acceptance pinned to the input and room record revisions |
 
-The proposed companion uses the stable Space ID and stores source model and export revision, IFC GUID where applicable, room/category origin, name and number provenance, raw loops, registered frame and transform, area quantity and basis, Revit boundary location, room height, evidenced ceiling height and basis, and review evidence. Store supplemental fields in the companion to preserve the upstream Space contract. Retain a reviewed relationship for nested rooms and preserve raw geometry when a single ring cannot express it. The OIL view and lighting manifest exchange carry the fields needed by their consumers. The underlying Space records use the existing field definitions.
+The proposed companion uses the stable Space ID and stores source model and export revision, IFC GUID where applicable, room/category origin, name and number provenance, raw loops, registered frame and transform, area quantity and basis, Revit boundary location, room height, evidenced ceiling height and basis, and review evidence. Store supplemental fields in the companion to preserve the upstream Space contract. Retain a reviewed relationship for nested rooms and preserve raw geometry when a single ring cannot express it. The OIL view and lighting manifest exchange carry the fields needed by their consumers. The underlying Space records use the existing field definitions and [Space Context](canonical-model/space-context-v0.3.md).
 
 ## Fixture, zone and equipment records
 

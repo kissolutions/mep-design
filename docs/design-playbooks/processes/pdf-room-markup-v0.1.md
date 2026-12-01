@@ -14,7 +14,7 @@ related_pages:
 
 # PDF room identification and markup
 
-Invoke at I2 for drawing-governed areas. These rules establish room identity, boundary evidence and the basis for measured areas. The Revit route uses the IFC export of the Rooms identified in the model. Issue a [Room Manifest](room-manifest-v0.1.md), a live boundary review PDF, an annotation register and a discrepancy list.
+Invoke at I2 for drawing-governed areas. Use the complete [Architectural Space Intake](../architectural-space-intake.md) as the procedure and the checklist below during extraction. These rules establish room identity, boundary evidence and the basis for measured areas. Apply the [same Space schema](../../../schemas/space.schema.json) used for IFC. The Revit route uses the IFC export of the Rooms identified in the model. Issue a [Room Manifest](room-manifest-v0.1.md), a live boundary review PDF, an annotation register and a discrepancy list.
 
 ## Source preparation
 
@@ -68,4 +68,4 @@ If an island cannot be represented with a supported notch, show the smaller Spac
 
 Make an independent source-first room-list and circulation pass and compare against the markup and register. Check every relevant floor, passage and alcove/pocket, source label, level, scope disposition, frame and actual boundary. Reconcile omissions, duplicates, unknown uses, unsupported boundaries and conflicting source quantities with evidence. Review cause for omissions and record undetermined when appropriate. Carry findings into the project record with affected IDs, source location, decision, consequence and status. Obtain scope-specific human acceptance of the reviewed identities, geometry and area bases. Keep open findings visible for downstream consumers.
 
-The PDF identification rules come from [Architectural Space Intake](https://github.com/kissolutions/lv-lighting-design/blob/93683d3290fc9edbd621797d557ffe08be22f807/docs/design-playbooks/architectural-space-intake.md), [Phase 1 intake map](https://github.com/kissolutions/lv-lighting-design/blob/93683d3290fc9edbd621797d557ffe08be22f807/docs/design-playbooks/phase-1-intake-process-map-v0.2.md), [M1/M2 geometry review](https://github.com/kissolutions/lv-lighting-design/blob/93683d3290fc9edbd621797d557ffe08be22f807/docs/design-playbooks/m1-m2-beta-review.md), and [Space Intake Reconciliation](https://github.com/kissolutions/lv-lighting-design/blob/93683d3290fc9edbd621797d557ffe08be22f807/docs/validation/space-intake-reconciliation.md).
+See the [Phase 1 intake map](../phase-1-intake-process-map-v0.2.md) for sequencing and [Space Intake Reconciliation](../../validation/space-intake-reconciliation.md) for the verification gate.

@@ -29,4 +29,4 @@ Invoke at I2 and on changes to sources, room boundaries, scope or identity. The 
 - Open findings for unverified areas, scope, classification or conflicts. Preserve previously issued room/COMcheck IDs and their dispositions.
 - [Lighting manifest exchange](../../interfaces/lighting-manifest-exchange.md) for consumers. It accepts room inventory before fixture and zone work.
 
-See the [PDF procedure](pdf-room-markup-v0.1.md) for the detailed source methods, editable markup and owner-return rules.
+Follow [Architectural Space Intake](../architectural-space-intake.md) for the complete PDF source, geometry and owner-return rules and [Space Context](../../ontology/canonical-model/space-context-v0.3.md) for the shared record semantics.

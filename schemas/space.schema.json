@@ -1,0 +1,366 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Space record",
+  "$ref": "#/$defs/space",
+  "$defs": {
+    "space": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "room_number",
+        "description",
+        "area_sq_ft",
+        "area_basis",
+        "area_note",
+        "source_room_type",
+        "building_code_space_type",
+        "energy_code_space_type",
+        "energy_classification_basis",
+        "energy_classification_note",
+        "energy_classification_decision_id",
+        "enclosure",
+        "has_windows",
+        "has_daylight_zone",
+        "daylight_control_required",
+        "daylight_assessment_note",
+        "building_code_occupancy_group",
+        "code_references",
+        "drawing_page_ids",
+        "source_ref_ids",
+        "light_object_ids",
+        "light_zone_ids",
+        "decision_id",
+        "nested_in"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "room_number": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "area_sq_ft": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0
+        },
+        "area_basis": {
+          "enum": [
+            "source_document",
+            "measured",
+            "estimated",
+            "unknown"
+          ],
+          "description": "Estimated area stays an estimate and must be reviewed when a code threshold could change the outcome."
+        },
+        "area_note": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source_room_type": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Observed plan use or everyday room type; preserve separately from code classifications."
+        },
+        "building_code_space_type": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Space function selected for building-code analysis, independently evidenced; do not infer it from energy classification."
+        },
+        "energy_code_space_type": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Space function selected for energy-code control and lighting analysis, e.g. enclosed_office or open_office."
+        },
+        "energy_classification_basis": {
+          "enum": [
+            "source_label",
+            "inferred",
+            "owner_classification",
+            "unknown"
+          ]
+        },
+        "energy_classification_note": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "energy_classification_decision_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "enclosure": {
+          "enum": [
+            "enclosed",
+            "open",
+            "bounded_other",
+            null
+          ]
+        },
+        "has_windows": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "has_daylight_zone": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "Geometric daylight zone presence; distinct from whether daylight-responsive controls are required."
+        },
+        "daylight_control_required": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "daylight_assessment_note": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "building_code_occupancy_group": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Building-code occupancy group, distinct from Building Code Space Type and Energy Code Space Type. Unknown remains null."
+        },
+        "code_references": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/space_code_reference"
+          }
+        },
+        "drawing_page_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "source_ref_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "light_object_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+          },
+          "uniqueItems": true,
+          "minItems": 0
+        },
+        "light_zone_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+          },
+          "uniqueItems": true,
+          "minItems": 0
+        },
+        "decision_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "level": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Occupied/served floor, independent of fixture source sheet or mounting height. Null for a described multi-level Space."
+        },
+        "inventory_only": {
+          "type": "boolean",
+          "description": "Explicit unlit service-void/chase inventory entry. Requires description and empty light/zone lists. Not an energy-code exemption."
+        },
+        "nested_in": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        }
+      },
+      "description": "Room or bounded area. References existing lights and zones; does not duplicate their objects or editable fixture counts."
+    },
+    "space_code_reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "standard",
+        "edition",
+        "section",
+        "reason",
+        "url",
+        "applicability_status",
+        "decision_id"
+      ],
+      "properties": {
+        "standard": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "edition": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "section": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^https?://"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "applicability_status": {
+          "enum": [
+            "provisional",
+            "confirmed",
+            "not_applicable"
+          ]
+        },
+        "decision_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    }
+  }
+}
