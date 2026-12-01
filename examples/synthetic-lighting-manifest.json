@@ -1,0 +1,121 @@
+{
+  "schema_version": "0.1.0",
+  "project_id": "SYNTHETIC-LIGHTING",
+  "revision": "EXCHANGE-1",
+  "input_revisions": {
+    "room_manifest": "ROOMS-1",
+    "zone_manifest": "ZONES-1",
+    "fixture_schedule": "SCHEDULE-1",
+    "fixture_takeoff": "TAKEOFF-1",
+    "code_basis": "CODE-BASIS-1"
+  },
+  "sources": [
+    {"id": "PLAN", "locator": "Synthetic plan sheet", "revision": "P1"},
+    {"id": "SCHED", "locator": "Synthetic fixture schedule", "revision": "SCHEDULE-1"},
+    {"id": "CODE", "locator": "Synthetic COMcheck projection example", "revision": "CODE-BASIS-1"}
+  ],
+  "frames": [
+    {"id": "F1", "level": "Level 1", "units": "ft", "origin": "Southwest grid intersection",
+     "axes": "X east and Y north", "source_refs": ["PLAN"], "registration_ref": "EXAMPLE-FRAME-DECISION"}
+  ],
+  "spaces": [
+    {
+      "id": "RM-1", "name": "Open Office", "room_number": "101", "level": "Level 1", "scope": "included",
+      "area_sq_ft": 200, "area_basis": "measured", "energy_code_space_type": "open_office",
+      "geometry": [{"frame_id": "F1", "polygons": [{"outer": [[0, 0], [20, 0], [20, 10], [0, 10]], "holes": []}]}],
+      "source_refs": ["PLAN"], "review_ref": "EXAMPLE-ROOM-REVIEW",
+      "fixture_coverage": "complete", "fixture_coverage_review_ref": "EXAMPLE-TAKEOFF-REVIEW"
+    },
+    {
+      "id": "RM-2", "name": "Storage", "room_number": null, "level": "Level 1", "scope": "included",
+      "area_sq_ft": 100, "area_basis": "measured", "energy_code_space_type": "storage",
+      "geometry": [{"frame_id": "F1", "polygons": [{"outer": [[20, 0], [30, 0], [30, 10], [20, 10]], "holes": []}]}],
+      "source_refs": ["PLAN"], "review_ref": "EXAMPLE-ROOM-REVIEW",
+      "fixture_coverage": "none", "fixture_coverage_review_ref": "EXAMPLE-TAKEOFF-REVIEW"
+    }
+  ],
+  "room_code_analysis": [
+    {
+      "space_id": "RM-1", "daylight_disposition": "present", "source_refs": ["CODE"], "review_ref": "EXAMPLE-CODE-REVIEW",
+      "functions": [
+        {"function": "occupant_sensing", "applicability": "applies", "required_behavior": "Separate control by occupancy cluster",
+         "source_condition": "documented", "review_result": "compliant", "source_refs": ["CODE"]}
+      ]
+    },
+    {
+      "space_id": "RM-2", "daylight_disposition": "absent", "source_refs": ["CODE"], "review_ref": "EXAMPLE-CODE-REVIEW",
+      "functions": [
+        {"function": "lighting_direction", "applicability": "not_applicable", "required_behavior": "Reviewed as unlit in this example",
+         "source_condition": "not_applicable", "review_result": "not_applicable", "source_refs": ["CODE"]}
+      ]
+    }
+  ],
+  "zones": [
+    {
+      "id": "Z-OFFICE", "label": null, "label_mode": "room", "parent_zone_id": null, "space_ids": ["RM-1"],
+      "geometry": [{"frame_id": "F1", "polygons": [{"outer": [[0, 0], [20, 0], [20, 10], [0, 10]], "holes": []}]}],
+      "source_refs": ["PLAN"], "review_ref": "EXAMPLE-ZONE-REVIEW",
+      "behavior": "Common manual control with separate occupancy clusters"
+    },
+    {
+      "id": "Z-EAST", "label": "East", "label_mode": "named", "parent_zone_id": "Z-OFFICE", "space_ids": ["RM-1"],
+      "geometry": [{"frame_id": "F1", "polygons": [{"outer": [[10, 0], [20, 0], [20, 10], [10, 10]], "holes": []}]}],
+      "source_refs": ["PLAN"], "review_ref": "EXAMPLE-ZONE-REVIEW"
+    },
+    {
+      "id": "Z-WEST", "label": "West", "label_mode": "named", "parent_zone_id": "Z-OFFICE", "space_ids": ["RM-1"],
+      "geometry": [{"frame_id": "F1", "polygons": [{"outer": [[0, 0], [10, 0], [10, 10], [0, 10]], "holes": []}]}],
+      "source_refs": ["PLAN"], "review_ref": "EXAMPLE-ZONE-REVIEW"
+    }
+  ],
+  "daylight_areas": [
+    {
+      "id": "DL-SIDE", "space_ids": ["RM-1"], "kind": "sidelight", "fixture_ids": ["LP-1", "LP-2"],
+      "geometry": [{"frame_id": "F1", "polygons": [{"outer": [[0, 0], [20, 0], [20, 5], [0, 5]], "holes": []}]}],
+      "source_refs": ["PLAN"], "review_ref": "EXAMPLE-DAYLIGHT-REVIEW"
+    },
+    {
+      "id": "DL-TOP", "space_ids": ["RM-1"], "kind": "toplight", "fixture_ids": ["LP-1"],
+      "geometry": [{"frame_id": "F1", "polygons": [{"outer": [[13, 1], [17, 1], [17, 4], [13, 4]], "holes": []}]}],
+      "source_refs": ["PLAN"], "review_ref": "EXAMPLE-DAYLIGHT-REVIEW"
+    }
+  ],
+  "fixture_types": [
+    {"id": "TYPE-A", "mark": "A", "watts": 25.5, "kind": "standard", "description": "Synthetic luminaire",
+     "source_refs": ["SCHED"], "review_ref": "EXAMPLE-SCHEDULE-REVIEW"}
+  ],
+  "fixtures": [
+    {
+      "id": "LP-1", "fixture_type_id": "TYPE-A", "space_id": "RM-1", "zone_id": "Z-EAST", "quantity": 1,
+      "light_point_name": "L001", "label": "L001", "observation_ids": ["OBS-1"],
+      "source_kind": "dxf_block", "source_object_id": "SYNTHETIC-DXF:001", "source_refs": ["PLAN"],
+      "review_ref": "EXAMPLE-TAKEOFF-REVIEW", "anchor": {"frame_id": "F1", "xy": [15, 2]},
+      "comcheck_scope": "included", "comcheck_controls": ["LIGHTING_CONTROL_MANUAL_ON", "LIGHTING_CONTROL_OCCUPANCY_SENSOR"],
+      "comcheck_review_ref": "EXAMPLE-ASSIGNMENT-REVIEW"
+    },
+    {
+      "id": "LP-2", "fixture_type_id": "TYPE-A", "space_id": "RM-1", "zone_id": "Z-WEST", "quantity": 1,
+      "light_point_name": "L002", "label": "L002", "observation_ids": ["OBS-2"],
+      "source_kind": "dxf_block", "source_object_id": "SYNTHETIC-DXF:002", "source_refs": ["PLAN"],
+      "review_ref": "EXAMPLE-TAKEOFF-REVIEW", "anchor": {"frame_id": "F1", "xy": [5, 2]},
+      "comcheck_scope": "included", "comcheck_controls": ["LIGHTING_CONTROL_OCCUPANCY_SENSOR", "LIGHTING_CONTROL_MANUAL_ON"],
+      "comcheck_review_ref": "EXAMPLE-ASSIGNMENT-REVIEW"
+    }
+  ],
+  "comcheck": {
+    "project_name": "Synthetic example for offline validation", "jurisdiction": "Synthetic example",
+    "code": "SYNTHETIC_CODE", "edition": "EXAMPLE", "project_type": "ALTERATION", "lighting_method": "space_by_space",
+    "profile_ref": "EXAMPLE-PROFILE", "review_ref": "EXAMPLE-CODE-REVIEW",
+    "control_types": ["LIGHTING_CONTROL_MANUAL_ON", "LIGHTING_CONTROL_OCCUPANCY_SENSOR"],
+    "building_areas": [
+      {"id": "BLDG-1", "name": "Area 1", "floor_area_sq_ft": 300, "building_type": "SYNTHETIC_OFFICE",
+       "source_refs": ["CODE"], "review_ref": "EXAMPLE-BUILDING-REVIEW"}
+    ],
+    "space_mappings": [
+      {"space_id": "RM-1", "building_area_id": "BLDG-1", "activity_type": "SYNTHETIC_OPEN_OFFICE",
+       "review_ref": "EXAMPLE-ACTIVITY-MAP"},
+      {"space_id": "RM-2", "building_area_id": "BLDG-1", "activity_type": "SYNTHETIC_STORAGE",
+       "review_ref": "EXAMPLE-ACTIVITY-MAP"}
+    ]
+  }
+}
