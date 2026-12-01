@@ -23,7 +23,7 @@ page_status: draft
 | --- | --- |
 | [knowledgebase_wikijs @ a119fac](https://github.com/kissolutions/knowledgebase_wikijs/tree/a119fac2e4a30ca78c620ff7da1eefbf167e3beb) | Parent taxonomy, process format, evidence and the P17 Project Status Log |
 | [lv-lighting-design @ 93683d3](https://github.com/kissolutions/lv-lighting-design/tree/93683d3290fc9edbd621797d557ffe08be22f807) | Space record, source review and potential lighting method reuse |
-| [controls-engineering @ 5fc2c03](https://github.com/kissolutions/controls-engineering/tree/5fc2c037dda8e80370adb4bba912cd86c6801a13) | Package contract, repository boundary, workflow layout and template ownership pattern |
+| [controls-engineering @ 5fc2c03](https://github.com/kissolutions/controls-engineering/tree/5fc2c037dda8e80370adb4bba912cd86c6801a13) | Package contract, repository boundary and workflow layout. See [controls workbook references](../engineering-data/project-data-space.md#controls-workbook-references) for the PER and EDP template revisions. |
 
 Use the parent framework's terms and evidence model. Keep MEP process IDs and milestones qualified by package when exchanged across repositories. A future mechanical, plumbing, electrical or PM split is an open architectural possibility.
 
