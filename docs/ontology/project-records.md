@@ -8,17 +8,17 @@ page_status: draft
 
 ## Room intake records
 
-Revit IFC and PDF intake converge on the same room record set. Record which source governs each area and how mixed-source seams are reconciled. A Revit-area PDF overlay records visual verification. A PDF-governed area uses source markups and reconciliation as geometry evidence. Stable Space IDs survive source and display changes.
+Revit IFC and PDF intake converge on the same room record set and use the same existing Space schema. The [Revit route](../design-playbooks/processes/revit-space-intake-v0.1.md) extracts geometry and object references once the project lead has identified Rooms in the model and exported IFC. The [PDF route](../design-playbooks/processes/pdf-room-markup-v0.1.md) applies the architectural room-identification rules. Record which source governs each area and how mixed-source seams are reconciled. A Revit-area PDF overlay records visual verification. A PDF-governed area uses source markups and reconciliation as geometry evidence. Stable Space IDs survive source and display changes.
 
 | Artifact | Role in the draft |
 | --- | --- |
-| Space | Canonical room identity and supported attributes, targeting the existing [LV v0.10 Space contract](https://github.com/kissolutions/lv-lighting-design/blob/93683d3290fc9edbd621797d557ffe08be22f807/schemas/lighting-project-v0.10.schema.json) |
+| Space | Canonical room identity and supported attributes using the existing [LV v0.10 Space contract](https://github.com/kissolutions/lv-lighting-design/blob/93683d3290fc9edbd621797d557ffe08be22f807/schemas/lighting-project-v0.10.schema.json). Light and zone reference lists can be empty before lighting work. |
 | Accepted footprint | Served level and frame with the accepted geometry. The [existing geometry checker](https://github.com/kissolutions/lv-lighting-design/blob/93683d3290fc9edbd621797d557ffe08be22f807/generators/room_geometry_review.py) reads `space_id`, `level`, `frame_id` and a single ring of `vertices`. |
 | Room geometry companion | Proposed canonical home for fields outside the strict Space schema. Schema deferred until the IFC pilot. |
 | OIL ROOM MANIFEST | Proposed derived spreadsheet view with one row per Space, subject to the [spreadsheet authority decision](../governance-and-doctrine/open-decisions.md#seven-revit-room-intake-decisions-from-tab-1) |
 | Review evidence | Schedule match, sheet overlay, explicit exceptions and scope-limited acceptance pinned to the input and room record revisions |
 
-The proposed companion uses the stable Space ID and stores source model and export revision, IFC GUID where applicable, room/category origin, name and number provenance, raw loops, registered frame and transform, area quantity and basis, Revit boundary location, room height, evidenced ceiling height and basis, and review evidence. Store supplemental fields in the companion to preserve the upstream Space contract. Retain a reviewed relationship for nested rooms and preserve raw geometry when a single ring cannot express it.
+The proposed companion uses the stable Space ID and stores source model and export revision, IFC GUID where applicable, room/category origin, name and number provenance, raw loops, registered frame and transform, area quantity and basis, Revit boundary location, room height, evidenced ceiling height and basis, and review evidence. Store supplemental fields in the companion to preserve the upstream Space contract. Retain a reviewed relationship for nested rooms and preserve raw geometry when a single ring cannot express it. The OIL view and lighting manifest exchange carry the fields needed by their consumers. The underlying Space records use the existing field definitions.
 
 ## Fixture, zone and equipment records
 

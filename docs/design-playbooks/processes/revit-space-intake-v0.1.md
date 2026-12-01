@@ -12,13 +12,14 @@ invocation_triggers:
 decision_axes: [room_geometry, source_identity, acceptance_preservation]
 related_pages:
   - ../mep-design-lifecycle.md
+  - room-manifest-v0.1.md
   - ../../ontology/project-records.md
   - ../../governance-and-doctrine/open-decisions.md
 ---
 
 # Revit-based space intake
 
-**Proposed process** · `PROC-REVIT-SPACE-INTAKE` v0.1. Invoke at I2 for a project area with a usable Revit room export and repeat when room geometry or its source revision changes. The procedure is awaiting its first real IFC pilot. The [lifecycle](../mep-design-lifecycle.md) governs project startup.
+**Proposed process** · `PROC-REVIT-SPACE-INTAKE` v0.1. The project lead identifies, adds or verifies Rooms in Revit at S5. After reviewing the Rooms in the model, the project lead exports IFC at S7 for room geometry and object references. Use that export at I2 and repeat intake when the governing export or Room setup changes. The procedure is awaiting its first real IFC pilot. The [lifecycle](../mep-design-lifecycle.md) governs project startup.
 
 ## Inputs and provenance
 
@@ -47,8 +48,8 @@ For the pilot, trial base quantities, schedule properties and saving stored IFC 
 
 | Product | Contents |
 | --- | --- |
-| Space records | Existing LV v0.10 Space fields as the proposed compatibility target |
-| Accepted footprints | `space_id`, `level`, `frame_id` and `vertices` where the input meets the LV single-ring checker contract |
+| Space records | Reuse the existing [LV v0.10 Space schema](https://github.com/kissolutions/lv-lighting-design/blob/93683d3290fc9edbd621797d557ffe08be22f807/schemas/lighting-project-v0.10.schema.json) as written. Retain the same field definitions and stable Space IDs. |
+| Accepted footprints | `space_id`, `level`, `frame_id` and `vertices` where the input meets the existing single-ring checker contract. Preserve the full IFC boundary loops in the geometry companion. |
 | Room geometry companion | IFC identity, raw loops, coordinate registration, source and decision references, area and boundary details, room-height and ceiling-height evidence, origin and review status |
 | OIL ROOM MANIFEST | One row per Space from the revisioned room records, with accepted/provisional scope traceability |
 | Findings and acceptance | Affected room or area, source and candidate revisions, discrepancy and disposition, reviewer, reviewed extent and date |

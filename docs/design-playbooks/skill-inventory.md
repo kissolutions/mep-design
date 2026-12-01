@@ -17,7 +17,7 @@ Thirteen skills are new, four have partial LV go-bys, one has existing LV functi
 | `cad-background-prep` | Project team's checklist for 2D backgrounds into templates | S11–S13 | Stays manual | Manual |
 | `project-charter-intake` | Fills the OIL charter; looks up the AHJ | I1 | — | New |
 | `revit-room-intake` | IFC rooms into the ROOM MANIFEST tab | I2 | [Draft Revit space intake process](processes/revit-space-intake-v0.1.md) | New |
-| `pdf-markup` | Room geometry from PDFs and zone markups for working review | I2, I7 | LV room and zone markup go-bys. Ownership transfer proposed | Built in LV, to move |
+| `pdf-markup` | Room geometry from PDFs and zone markups for working review | I2, I7 | [MEP PDF room identification](processes/pdf-room-markup-v0.1.md) for I2. LV zone markup is the I7 go-by. | Built in LV, to move |
 | `energy-code-intake` | Building, space and boilerplate data for COMcheck | I3 | — | New |
 | `go-by-finder` | Finds the selected go-by and uses its schedule format | I6, E2 | The project lead identifies the go-by by partial project and client name. The agent searches Google Drive | New |
 | `lighting-schedule-extraction` | Fixture takeoff into SCHED LIGHTING | I6 | Candidate methods from LV Lighting Design | Partial in LV |

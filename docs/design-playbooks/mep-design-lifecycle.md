@@ -56,7 +56,7 @@ After I2, mechanical and electrical consume the accepted room set. Repeat I4–I
 | # | Step | Who | Skill | Output |
 | --- | --- | --- | --- | --- |
 | I1 | Record the address, client, map link and current AHJ in the project charter | Agent drafts, project lead confirms | `project-charter-intake` | OIL charter |
-| I2 | Identify rooms from a usable Revit IFC or the PDF room-markup path and build the manifest | Agent prepares, project lead accepts | `revit-room-intake` or `pdf-markup` | OIL ROOM MANIFEST and **M3 Rooms complete, disciplines split** |
+| I2 | Use Revit Rooms identified at S5 and exported to IFC at S7, or apply the PDF room-identification rules for drawing-governed areas | Agent prepares, project lead accepts | [Room Manifest](processes/room-manifest-v0.1.md) | OIL ROOM MANIFEST and **M3 Rooms complete, disciplines split** |
 | I3 | Record building information, spaces and COMcheck project inputs | Agent | `energy-code-intake` | OIL COMCHECK tab |
 | I4 | Set the energy-code room type for each room | Agent prepares, project lead reviews | `energy-code-by-room` | Zone manifest |
 | I5 | Set subzone requirements (daylight, occupancy, time switch) and draw their geometry | Agent prepares, project lead reviews | `energy-code-by-room` | Zone manifest with subzones; no fixtures needed |
