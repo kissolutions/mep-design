@@ -19,6 +19,6 @@ The remaining starter sheets retain the former OIL roles for REQUIRED DOCS, Desi
 
 The new blank was rebuilt from vetted generic labels, field headers and dropdown options. Project values, sample room/fixture assignments, service IDs, dates, hyperlinks and identifying metadata are cleared. The old RFI sheet is replaced by RFI REGISTER for new project copies. Review and map any historical RFI records explicitly when migrating an existing project.
 
-[Release manifest](PROJECT_EDR_v0.1_manifest.json) records the source PER revision and file checksum. Native Excel review and a real-project pilot remain pending. Larger projects can designate an EDR and PER with explicit record authority when the extra structure becomes useful.
+[Release manifest](PROJECT_EDR_v0.1_manifest.json) records the source PER revision and file checksum. [Microsoft Excel for web smoke review](tests/EDR_v0.1_EXCEL_WEB_QA.md) passed on 2026-12-03. Desktop Excel review and a real-project pilot remain pending. Larger projects can designate an EDR and PER with explicit record authority when the extra structure becomes useful.
 
 At setup and on new information, follow [Project Information Intake](../../docs/design-playbooks/processes/project-information-intake-v0.1.md). Use RECORDS for durable statements and decisions, ISSUES for consequential internal concerns, and RFI REGISTER only for PE-authorized formal external questions or notifications.
