@@ -25,6 +25,8 @@ flowchart TD
     Equipment -->|"E5 · Heat-load handoff"| Mech
 ```
 
+Apply [Project Information Intake](processes/project-information-intake-v0.1.md) during S1–S2, I1 and later source updates. It routes durable information into EDR RECORDS, findings into ISSUES and PE-authorized external questions or notices into RFI REGISTER.
+
 See the [skill inventory](skill-inventory.md), [lighting and equipment handoffs](../interfaces/discipline-handoffs.md) and [project data space](../engineering-data/project-data-space.md).
 
 ## Setup and backgrounds (S1 to S13)
@@ -55,9 +57,9 @@ After I2, mechanical and electrical consume the accepted room set. Repeat I4–I
 
 | # | Step | Who | Skill | Output |
 | --- | --- | --- | --- | --- |
-| I1 | Record the address, client, map link and current AHJ in the project charter | Agent drafts, project lead confirms | `project-charter-intake` | OIL charter |
-| I2 | Use Revit Rooms identified at S5 and exported to IFC at S7, or apply the PDF room-identification rules for drawing-governed areas | Agent prepares, project lead accepts | [Room Manifest](processes/room-manifest-v0.1.md) | OIL ROOM MANIFEST and **M3 Rooms complete, disciplines split** |
-| I3 | Record building information, spaces and COMcheck project inputs | Agent | `energy-code-intake` | OIL COMCHECK tab |
+| I1 | Record project context in CHARTER, durable statements in RECORDS and consequential findings in ISSUES. Apply the RFI escalation rule. | Agent drafts, project lead confirms | [Information and Charter intake](processes/project-information-intake-v0.1.md) | EDR CHARTER, SCOPES, RECORDS and ISSUES; authorized RFIs as applicable |
+| I2 | Use Revit Rooms identified at S5 and exported to IFC at S7, or apply the PDF room-identification rules for drawing-governed areas | Agent prepares, project lead accepts | [Room Manifest](processes/room-manifest-v0.1.md) | EDR Room Manifest and **M3 Rooms complete, disciplines split** |
+| I3 | Record building information, spaces and COMcheck project inputs | Agent | `energy-code-intake` | EDR COMcheck tab |
 | I4 | Set the energy-code room type for each room | Agent prepares, project lead reviews | `energy-code-by-room` | Zone manifest |
 | I5 | Set subzone requirements (daylight, occupancy, time switch) and draw their geometry | Agent prepares, project lead reviews | `energy-code-by-room` | Zone manifest with subzones; no fixtures needed |
 | I6 | Develop the fixture schedule from the chosen go-by with fixture wattage and type | Agent prepares, project lead chooses go-by | `lighting-schedule-extraction`, `go-by-finder`, `lighting-energy-data` | EQ/SCHED LIGHTING |
@@ -100,8 +102,8 @@ Run the proposed `project-validation` at any review point. It records findings f
 
 | # | Checks | Compared across |
 | --- | --- | --- |
-| V1 | Lighting fixtures: type, count, location | Drawings, IFC, OIL, schedules |
-| V2 | Equipment: receptacle type, pipe size, existence, quantity, location, panel circuiting, lighting controls, energy code | Drawings, IFC, OIL, schedules, panel schedules |
+| V1 | Lighting fixtures: type, count, location | Drawings, IFC, EDR, schedules |
+| V2 | Equipment: receptacle type, pipe size, existence, quantity, location, panel circuiting, lighting controls, energy code | Drawings, IFC, EDR, schedules, panel schedules |
 
 ## Milestone evidence
 

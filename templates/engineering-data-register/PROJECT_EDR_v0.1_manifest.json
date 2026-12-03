@@ -1,0 +1,32 @@
+{
+  "version": "0.1",
+  "filename": "PROJECT_EDR_v0.1.xlsx",
+  "date": "2026-12-03",
+  "status": "draft template for pilot",
+  "sha256": "bb13cda485153fb7bd5923e4ceb583cd184134356e1d8a2bc65d11f4747aab0a",
+  "bytes": 81362,
+  "sheets": [
+    "CHARTER",
+    "REQUIRED DOCS",
+    "Design Criteria",
+    "CA",
+    "Ranges",
+    "Room Manifest",
+    "COMcheck",
+    "SCOPES",
+    "ISSUES",
+    "RFI REGISTER",
+    "RECORDS"
+  ],
+  "formula_count": 202,
+  "validation_count": 19,
+  "native_excel_review": "pending",
+  "management_sheets": [
+    "SCOPES",
+    "ISSUES",
+    "RFI REGISTER",
+    "RECORDS"
+  ],
+  "source_per_commit": "4ce25f0f93f866d5cddbc83dbcea94a9fb9d7053",
+  "scope": "Blank MEP register with four simple lists. No PER progress system."
+}

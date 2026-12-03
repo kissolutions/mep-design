@@ -15,7 +15,7 @@ Thirteen skills are new, four have partial LV go-bys, one has existing LV functi
 | `project-setup` | Checks folder against template, opens the project data space, registers sources, records milestones | S1–S3 | Data space holds the status log, manifests and calculations, revisioned and saved to the project folder, as controls-engineering does with its PER and EDP | New |
 | `revit-model-prep` | Project team's checklist for rooms, Pollination, heat load exports, IFC, sheets and views | S4–S10 | Manual checklist. IFC export setups are open. | Manual |
 | `cad-background-prep` | Project team's checklist for 2D backgrounds into templates | S11–S13 | Stays manual | Manual |
-| `project-charter-intake` | Fills the OIL charter; looks up the AHJ | I1 | — | New |
+| `project-charter-intake` | Reads and updates EDR Charter, captures durable records and findings, applies PE-authorized RFI escalation | I1 and later information updates | [Project Information Intake](processes/project-information-intake-v0.1.md) | Procedure documented; automated register adaptation pending |
 | `revit-room-intake` | IFC rooms into the ROOM MANIFEST tab | I2 | [Draft Revit space intake process](processes/revit-space-intake-v0.1.md) | New |
 | `pdf-markup` | Room geometry from PDFs and zone markups for working review | I2, I7 | [MEP PDF room identification](processes/pdf-room-markup-v0.1.md) for I2. Use the [subzone markup procedure](m3-subzone-extraction-v0.1.md) for I7. | Built in LV, to move |
 | `energy-code-intake` | Building, space and boilerplate data for COMcheck | I3 | — | New |
