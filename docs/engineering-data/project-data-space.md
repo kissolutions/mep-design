@@ -12,7 +12,7 @@ At S1 use the established project folder under `KIS Engineering/Projects/<client
 | --- | --- |
 | Project Status Log | Use the [parent P17 template](../../templates/project-data/PROJECT_STATUS_LOG_TEMPLATE.md). Maintain a single working `project-status-log.md` through the project. |
 | Project file and source inventory | Start from the [blank index](../../templates/project-data/PROJECT_DATA_INDEX_TEMPLATE.md) or use equivalent existing project registers. Record actual filenames, source revisions, authority, status and archive locations. |
-| OIL | Use the project's approved OIL workbook. Identify the charter, ROOM MANIFEST and COMCHECK inputs and the revision and authority of each. |
+| Engineering Data Register (EDR) | Use the [blank EDR](../../templates/engineering-data-register/README.md) or the project's approved legacy OIL. Record Charter, Room Manifest, COMcheck inputs and the four simple SCOPES, ISSUES, RFI REGISTER and RECORDS lists. Identify each revision and authority. |
 | SCHED LIGHTING and SCHED ED | Use the existing approved workbook templates or the authorized go-by format. Record the template or go-by revision and selected source references. |
 | Room/zone manifests, calculation inputs, findings and handoffs | Include their revisions and source/evidence locations in the working inventory. Record the [lighting manifest exchange](../interfaces/lighting-manifest-exchange.md) and derived reports with their input revisions. Record milestone acceptance and open scope explicitly. |
 
