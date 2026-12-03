@@ -18,6 +18,8 @@ related_pages:
 
 This playbook governs drawing-based room identification and the subsequent lighting assignment. For a Revit model with Rooms identified by the project lead, use the [IFC counterpart](processes/revit-space-intake-v0.1.md). Both routes load the same [Space schema](../../schemas/space.schema.json).
 
+Route durable source facts and owner decisions through EDR RECORDS, and consequential discrepancies through ISSUES, under [Project Information Intake](processes/project-information-intake-v0.1.md). The discrepancy list can be a derived review view of those Issues. An owner-review question or room-boundary uncertainty does not automatically create an external RFI.
+
 ## Required Starting Point
 
 Start room/Space extraction with the Architectural Floor Plan or Dimension Plan. Register source revisions and each sheet's role, including architectural RCP, finish/flooring plans, wall-type legend/details, sections, electrical lighting/RCP plans, schedules, and keyed notes. Reconcile discipline revisions before relying on overlaid geometry. If the required architectural starting plan is missing, record the missing source in the discrepancy list. Electrical-only extraction remains provisional and cannot establish a reconciled room inventory.

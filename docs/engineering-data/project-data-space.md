@@ -16,9 +16,11 @@ At S1 use the established project folder under `KIS Engineering/Projects/<client
 | SCHED LIGHTING and SCHED ED | Use the existing approved workbook templates or the authorized go-by format. Record the template or go-by revision and selected source references. |
 | Room/zone manifests, calculation inputs, findings and handoffs | Include their revisions and source/evidence locations in the working inventory. Record the [lighting manifest exchange](../interfaces/lighting-manifest-exchange.md) and derived reports with their input revisions. Record milestone acceptance and open scope explicitly. |
 
+Use [Project Information Intake](../design-playbooks/processes/project-information-intake-v0.1.md) to capture durable records, resolve internal findings and determine whether the PE wants a formal external RFI. The four EDR lists provide the working records for that procedure.
+
 ## Controls workbook references
 
-These blank templates are the controls-engineering references for register layout and work-product governance. MEP projects use their applicable OIL and schedule workbooks. When the project already has a PER or EDP, record its actual revision and use its existing IDs and evidence.
+These blank templates are the controls-engineering references for register layout and work-product governance. MEP projects use their applicable EDR and schedule workbooks. When the project already has a PER or EDP, record its actual revision and use its existing IDs and evidence.
 
 | Register | Templates at the original layout reference `5fc2c03` | Current controls template references at `edc452f` |
 | --- | --- | --- |
