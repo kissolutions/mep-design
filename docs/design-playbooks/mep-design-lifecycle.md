@@ -31,7 +31,7 @@ See the [skill inventory](skill-inventory.md), [lighting and equipment handoffs]
 
 ## Setup and backgrounds (S1 to S13)
 
-Project setup recognizes existing folders, sources and completed work. Revit preparation and CAD background preparation remain manual. S3 uses the active organization's shared financials procedure, with agent source checks and project-lead disposition.
+Project setup recognizes existing folders, sources and completed work. During S1, use [Project Slack channel setup](processes/project-slack-channel-v0.1.md) to find or create the channel and record its link. Revit preparation and CAD background preparation remain manual. S3 uses the active organization's shared financials procedure, with agent source checks and project-lead disposition.
 
 | # | Step | Who | Skill | Output |
 | --- | --- | --- | --- | --- |
