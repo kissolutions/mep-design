@@ -36,7 +36,7 @@ Project setup recognizes existing folders, sources and completed work. Revit pre
 | # | Step | Who | Skill | Output |
 | --- | --- | --- | --- | --- |
 | S1 | Copy the MEP template folder into `KIS Engineering/Projects/<client>/`, rename to the project | Project lead | `project-setup` checks it | Project folder |
-| S2 | Drop architectural files into Incoming | Project lead | `project-setup` registers them | Source list with revisions |
+| S2 | Place or verify architectural files in `Info Xchg - Incoming/` | Project lead | `project-setup` registers them | Source list with revisions |
 | S3 | Resolve the active org-financials Project Payments register; verify a unique project/scope row and Sales Order X. Invoke Financial Startup when missing, ambiguous or unverified. | Agent checks; project lead disposes | [Financial setup handoff](processes/project-financial-startup-v0.1.md) | Success/failure only for **M1 Sales order validated** |
 | S4 | Select the Revit path when a usable model is available | Project lead | — | Path recorded |
 | S5 | Add and name Rooms. Consider Spaces as needed. | Project lead | `revit-model-prep` checklist | Rooms in the model |
@@ -48,6 +48,16 @@ Project setup recognizes existing folders, sources and completed work. Revit pre
 | S11 | Export 2D CAD backgrounds (2D CAD workflow only) | Project lead | `cad-background-prep` checklist | DWG exports |
 | S12 | Place the floor plan, RCP, site and demo backgrounds into templates | Project lead | `cad-background-prep` checklist | Drawings/Bkgnd/ and M2 evidence |
 | S13 | Place the architect's 2D CAD into the background templates | Project lead | `cad-background-prep` checklist | **M2 Initial documentation complete** (both paths) |
+
+### S1–S3 satisfaction criteria
+
+| Step | What satisfies it | Short result examples |
+| --- | --- | --- |
+| S1 | The correct working project folder is located under the configured client/project root, its identity and usable template structure are checked, and its actual location is recorded. Reuse a satisfactory existing folder; create only what is missing. | Existing folder verified; New folder created and verified |
+| S2 | Received architectural sources are accessible in `Info Xchg - Incoming/` or their explicitly mapped project location, with source inventory, identifiable revisions and governing-source basis recorded. Record unavailable/unknown sources as findings. Background drawing completion belongs to M2, not this receipt/inventory step. | Received sources registered; Source revision needs review |
+| S3 | The unique project/scope payment row has Sales Order X, or Financial Startup returns Verified. Retain only success/failure. No retained detailed S3 report or designated results folder is required. Delete temporary financial working information after disposition, preserving original financial records. | Financial startup verified; Financial startup not verified |
+
+Record step dispositions under the adopted playbook definition, following the core step directive. These criteria clarify existing S1–S3 meanings without renumbering the steps. Earlier evidence must be checked against these explicit criteria; do not assume prior work was verified.
 
 M2 applies to either background path. A native Revit project completes the gate with the applicable model, sheet and view evidence. For 2D work, include the prepared template backgrounds.
 
@@ -62,7 +72,7 @@ After I2, mechanical and electrical consume the accepted room set. Repeat I4–I
 | I3 | Record building information, spaces and COMcheck project inputs | Agent | `energy-code-intake` | EDR COMcheck tab |
 | I4 | Set the energy-code room type for each room | Agent prepares, project lead reviews | `energy-code-by-room` | Zone manifest |
 | I5 | Set subzone requirements (daylight, occupancy, time switch) and draw their geometry | Agent prepares, project lead reviews | `energy-code-by-room` | Zone manifest with subzones; no fixtures needed |
-| I6 | Develop the fixture schedule from the chosen go-by with fixture wattage and type | Agent prepares, project lead chooses go-by | `lighting-schedule-extraction`, `go-by-finder`, `lighting-energy-data` | EQ/SCHED LIGHTING |
+| I6 | Develop the fixture schedule from the chosen go-by with fixture wattage and type | Agent prepares, project lead chooses go-by | `lighting-schedule-extraction`, `go-by-finder`, `lighting-energy-data` | EQ Selections/SCHED LIGHTING |
 | I7 | Mark the zones on a PDF for working review | Agent prepares, project lead reviews | `pdf-markup` | Zone review markup |
 | I8 | Check zones against reviewed energy-code calculations and exceptions. Repeat I4–I8 until settled | Agent prepares, project lead accepts | `energy-code-by-room` | Code check results |
 | I9 | Place switches and sensors on CAD or Revit plans, by the project lead or the agent | Project lead or agent | `control-device-placement` | Plans with devices |
@@ -90,7 +100,7 @@ This runs alongside lighting and feeds heat loads back to mechanical.
 | # | Step | Who | Skill | Output |
 | --- | --- | --- | --- | --- |
 | E1 | Extract objects, families, block names and quantities from IFC or DXF | Agent | `equipment-extraction` | Equipment list |
-| E2 | Build known equipment into the SCHED ED template and check against the go-by | Agent prepares, project lead chooses go-by | `equipment-schedule-build`, `go-by-finder` | EQ/SCHED ED |
+| E2 | Build known equipment into the SCHED ED template and check against the go-by | Agent prepares, project lead chooses go-by | `equipment-schedule-build`, `go-by-finder` | EQ Selections/SCHED ED |
 | E3 | Find datasheets in the equipment library or on the web and fill plumbing and electrical data | Agent | `datasheet-retrieval` | Datasheets, filled columns |
 | E4 | Calculate equipment heat loads using the schedule workbook | Agent with the project lead | `equipment-heat-loads` (rules to write) | Heat load columns |
 | E5 | Notify mechanical that the revisioned equipment heat loads are ready for the load model | Agent | `equipment-heat-loads` | Notice to mechanical |
@@ -111,7 +121,7 @@ Use M1–M6 as local progression numbers. Use the qualified ID when referring to
 
 | Local | Qualified ID | Name | Evidence to record |
 | --- | --- | --- | --- |
-| M1 | `kis.mep-design:M1` | Sales order validated | Project folder, source inventory and S3 financial-check success/failure returned by org-financials; financial evidence stays in organization financial storage; project-lead acceptance |
+| M1 | `kis.mep-design:M1` | Sales order validated | Project folder, source inventory and S3 financial-check success/failure returned by org-financials; original financial records remain in their existing systems; no detailed S3 report is retained; project-lead acceptance |
 | M2 | `kis.mep-design:M2` | Initial documentation complete | Chosen background path, applicable exports and background revisions, and dispositions for outstanding inputs |
 | M3 | `kis.mep-design:M3` | Rooms complete, disciplines split | Accepted room revision and reviewed scope, open or excluded areas, and mechanical/electrical handoff record |
 | M4 | `kis.mep-design:M4` | Lighting validated | Final PDF printout revisions, validation findings, return-loop dispositions and human acceptance |

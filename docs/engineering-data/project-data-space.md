@@ -6,7 +6,7 @@ page_status: draft
 
 # Project data space
 
-At S1 use the established project folder under `KIS Engineering/Projects/<client>/`. Keep issued source files in `Incoming/`, Revit and load-model exports under `Drawings/Revit/`, CAD backgrounds under `Drawings/Bkgnd/`, and equipment and lighting schedules under `EQ/`. Use a project-designated working area for the status log, manifests, calculations, findings and acceptance evidence. Record their project-relative locations as part of the file inventory.
+At S1 use the established project folder under `KIS Engineering/Projects/<client>/`. Keep issued source files in `Info Xchg - Incoming/`, Revit and load-model exports under `Drawings/Revit/`, CAD backgrounds under `Drawings/Bkgnd/`, and equipment and lighting schedules under `EQ Selections/`. Use a project-designated working area for the status log, manifests, calculations, findings and acceptance evidence. Record their project-relative locations as part of the file inventory. Respect existing project folder names; explicitly map any adopted aliases instead of creating duplicate folders. S3 financial checks retain success/failure only, with no detailed-results folder or report. Delete temporary financial working information after disposition; original financial records stay in their existing systems.
 
 | Work product | Startup action |
 | --- | --- |
