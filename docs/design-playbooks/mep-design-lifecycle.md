@@ -31,13 +31,13 @@ See the [skill inventory](skill-inventory.md), [lighting and equipment handoffs]
 
 ## Setup and backgrounds (S1 to S13)
 
-Project setup, Revit preparation and CAD background preparation are manual. The proposed skills provide checklists and record milestone evidence.
+Project setup recognizes existing folders, sources and completed work. Revit preparation and CAD background preparation remain manual. S3 uses the active organization's shared financials procedure, with agent source checks and project-lead disposition.
 
 | # | Step | Who | Skill | Output |
 | --- | --- | --- | --- | --- |
 | S1 | Copy the MEP template folder into `KIS Engineering/Projects/<client>/`, rename to the project | Project lead | `project-setup` checks it | Project folder |
 | S2 | Drop architectural files into Incoming | Project lead | `project-setup` registers them | Source list with revisions |
-| S3 | Add a KIS Payments row and validate or create the Odoo sales order | Project lead | `project-setup` records the milestone | **M1 Sales order validated** |
+| S3 | Resolve the active org-financials Project Payments register; verify a unique project/scope row and Sales Order X. Invoke Financial Startup when missing, ambiguous or unverified. | Agent checks; project lead disposes | [Financial setup handoff](processes/project-financial-startup-v0.1.md) | Success/failure only for **M1 Sales order validated** |
 | S4 | Select the Revit path when a usable model is available | Project lead | — | Path recorded |
 | S5 | Add and name Rooms. Consider Spaces as needed. | Project lead | `revit-model-prep` checklist | Rooms in the model |
 | S6 | Clean up with Pollination and prepare the load-model handoff (gbXML for TRACE 3D Plus) | Project lead | `revit-model-prep` checklist | Drawings/Revit/ |
@@ -111,7 +111,7 @@ Use M1–M6 as local progression numbers. Use the qualified ID when referring to
 
 | Local | Qualified ID | Name | Evidence to record |
 | --- | --- | --- | --- |
-| M1 | `kis.mep-design:M1` | Sales order validated | Project folder, source inventory, KIS Payments row reference and confirmed Odoo sales order |
+| M1 | `kis.mep-design:M1` | Sales order validated | Project folder, source inventory and S3 financial-check success/failure returned by org-financials; financial evidence stays in organization financial storage; project-lead acceptance |
 | M2 | `kis.mep-design:M2` | Initial documentation complete | Chosen background path, applicable exports and background revisions, and dispositions for outstanding inputs |
 | M3 | `kis.mep-design:M3` | Rooms complete, disciplines split | Accepted room revision and reviewed scope, open or excluded areas, and mechanical/electrical handoff record |
 | M4 | `kis.mep-design:M4` | Lighting validated | Final PDF printout revisions, validation findings, return-loop dispositions and human acceptance |

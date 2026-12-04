@@ -12,7 +12,7 @@ Thirteen skills are new, four have partial LV go-bys, one has existing LV functi
 
 | Skill (proposed) | Proposed scope | Steps | Reference and notes | Source maturity |
 | --- | --- | --- | --- | --- |
-| `project-setup` | Checks folder against template, opens the project data space, registers sources, records milestones | S1–S3 | Data space holds the status log, manifests and calculations, revisioned and saved to the project folder, as controls-engineering does with its PER and EDP | New |
+| `project-setup` | Recognizes existing setup, opens project data space, registers sources and records milestone evidence | S1–S3 | S3 uses [shared org-financials handoff](processes/project-financial-startup-v0.1.md); finance owns ERP and Payments logic. Engineering acceptance stays with the project lead. | Setup scaffold; financial check and shared procedure available |
 | `revit-model-prep` | Project team's checklist for rooms, Pollination, heat load exports, IFC, sheets and views | S4–S10 | Manual checklist. IFC export setups are open. | Manual |
 | `cad-background-prep` | Project team's checklist for 2D backgrounds into templates | S11–S13 | Stays manual | Manual |
 | `project-charter-intake` | Reads and updates EDR Charter, captures durable records and findings, applies PE-authorized RFI escalation | I1 and later information updates | [Project Information Intake](processes/project-information-intake-v0.1.md) | Procedure documented; automated register adaptation pending |
