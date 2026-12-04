@@ -38,18 +38,18 @@ Project setup recognizes existing folders, sources and completed work. Revit pre
 | S1 | Copy the MEP template folder into `KIS Engineering/Projects/<client>/`, rename to the project | Project lead | `project-setup` checks it | Project folder |
 | S2 | Place or verify architectural files in `Info Xchg - Incoming/` | Project lead | `project-setup` registers them | Source list with revisions |
 | S3 | Resolve the active org-financials Project Payments register; verify a unique project/scope row and Sales Order X. Invoke Financial Startup when missing, ambiguous or unverified. | Agent checks; project lead disposes | [Financial setup handoff](processes/project-financial-startup-v0.1.md) | Success/failure only for **M1 Sales order validated** |
-| S4 | Select the Revit path when a usable model is available. Store Revit model files in `Drawings/Revit/`, relative to the project root. | Project lead | — | Path recorded |
+| S4 | Select the Revit path when a usable model is available. Store Revit model files and backgrounds exported from Revit in `Drawings/Revit/`, relative to the project root. | Project lead | — | Path recorded |
 | S5 | Add and name Rooms. Consider Spaces as needed. | Project lead | `revit-model-prep` checklist | Rooms in the model |
 | S6 | Clean up with Pollination and prepare the load-model handoff (gbXML for TRACE 3D Plus) | Project lead | `revit-model-prep` checklist | Drawings/Revit/ |
 | S7 | Prepare the IFC input for spatial intake (export setup pending) | Project lead | `revit-model-prep` checklist | IFC file |
 | S8 | Print or export the sheet set | Project lead | `revit-model-prep` checklist | Sheet PDFs |
 | S9 | Export sections, elevations, enlarged details, schedules as needed | Project lead | `revit-model-prep` checklist | View PDFs |
 | S10 | Confirm IFC coverage for spatial data, equipment families and quantities | Project lead | `revit-model-prep` checklist | IFC file (see [export options](../governance-and-doctrine/open-decisions.md#ifc-export-setups)) |
-| S11 | Export 2D CAD backgrounds (2D CAD workflow only) | Project lead | `cad-background-prep` checklist | DWG exports |
+| S11 | Export 2D CAD backgrounds from Revit (2D CAD workflow only); store the exported backgrounds in `Drawings/Revit/` | Project lead | `cad-background-prep` checklist | `Drawings/Revit/` background exports |
 | S12 | Place the floor plan, RCP, site and demo backgrounds into templates | Project lead | `cad-background-prep` checklist | Drawings/Bkgnd/ and M2 evidence |
 | S13 | Place the architect's 2D CAD into the background templates | Project lead | `cad-background-prep` checklist | **M2 Initial documentation complete** (both paths) |
 
-**Revit model location:** Store Revit model files in `Drawings/Revit/`, relative to the project root. At intake, place received Revit models there and record that actual location in the source inventory. Keep other incoming source documents in `Info Xchg - Incoming/`; do not create a second working Revit model location there.
+**Revit files and backgrounds:** Store Revit model files and backgrounds exported or pulled from Revit in `Drawings/Revit/`, relative to the project root. At intake, place received Revit models there and record that actual location in the source inventory. Keep other incoming source documents in `Info Xchg - Incoming/`; do not create a second working Revit model location there.
 
 ### S1–S3 satisfaction criteria
 
