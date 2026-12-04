@@ -3,8 +3,8 @@
   "filename": "PROJECT_EDR_v0.1.xlsx",
   "date": "2026-12-04",
   "status": "draft template for pilot",
-  "sha256": "fc591dedd40cef53a49ce0aa2e2db1519fccf1682c3a6dba6445d5480732e979",
-  "bytes": 81446,
+  "sha256": "1eea45da25941a1ae574f7883952f7cee59889067c871cc7d4df4b7b1a557c18",
+  "bytes": 81459,
   "sheets": [
     "CHARTER",
     "REQUIRED DOCS",
@@ -20,7 +20,7 @@
   ],
   "formula_count": 202,
   "validation_count": 19,
-  "native_excel_review": "Previous template passed Excel for web smoke test. Contact field revision validated offline.",
+  "native_excel_review": "Previous template passed Excel for web smoke test. Charter contact and Slack field revisions validated offline.",
   "management_sheets": [
     "SCOPES",
     "ISSUES",
