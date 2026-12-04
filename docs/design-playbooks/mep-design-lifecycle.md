@@ -69,7 +69,7 @@ After I2, mechanical and electrical consume the accepted room set. Repeat I4–I
 
 | # | Step | Who | Skill | Output |
 | --- | --- | --- | --- | --- |
-| I1 | Record project context in CHARTER, durable statements in RECORDS and consequential findings in ISSUES. Apply the RFI escalation rule. | Agent drafts, project lead confirms | [Information and Charter intake](processes/project-information-intake-v0.1.md) | EDR CHARTER, SCOPES, RECORDS and ISSUES; authorized RFIs as applicable |
+| I1 | Identify project contacts and project-specific email addresses for PE role confirmation, including the financial client. Record project context in CHARTER, durable statements in RECORDS and consequential findings in ISSUES. Apply the RFI escalation rule. | Agent drafts, project lead confirms | [Information and Charter intake](processes/project-information-intake-v0.1.md) | EDR CHARTER, SCOPES, RECORDS and ISSUES; authorized RFIs as applicable |
 | I2 | Use Revit Rooms identified at S5 and exported to IFC at S7, or apply the PDF room-identification rules for drawing-governed areas | Agent prepares, project lead accepts | [Room Manifest](processes/room-manifest-v0.1.md) | EDR Room Manifest and **M3 Rooms complete, disciplines split** |
 | I3 | Record building information, spaces and COMcheck project inputs | Agent | `energy-code-intake` | EDR COMcheck tab |
 | I4 | Set the energy-code room type for each room | Agent prepares, project lead reviews | `energy-code-by-room` | Zone manifest |

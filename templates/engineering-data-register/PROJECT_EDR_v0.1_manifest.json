@@ -1,10 +1,10 @@
 {
   "version": "0.1",
   "filename": "PROJECT_EDR_v0.1.xlsx",
-  "date": "2026-12-03",
+  "date": "2026-12-04",
   "status": "draft template for pilot",
-  "sha256": "bb13cda485153fb7bd5923e4ceb583cd184134356e1d8a2bc65d11f4747aab0a",
-  "bytes": 81362,
+  "sha256": "fc591dedd40cef53a49ce0aa2e2db1519fccf1682c3a6dba6445d5480732e979",
+  "bytes": 81446,
   "sheets": [
     "CHARTER",
     "REQUIRED DOCS",
@@ -20,7 +20,7 @@
   ],
   "formula_count": 202,
   "validation_count": 19,
-  "native_excel_review": "Excel for web smoke test passed; desktop Excel review pending",
+  "native_excel_review": "Previous template passed Excel for web smoke test. Contact field revision validated offline.",
   "management_sheets": [
     "SCOPES",
     "ISSUES",
@@ -32,7 +32,8 @@
   "excel_for_web_review": {
     "date": "2026-12-03",
     "status": "passed smoke test",
-    "report": "tests/EDR_v0.1_EXCEL_WEB_QA.md"
+    "report": "tests/EDR_v0.1_EXCEL_WEB_QA.md",
+    "tested_sha256": "bb13cda485153fb7bd5923e4ceb583cd184134356e1d8a2bc65d11f4747aab0a"
   },
   "desktop_excel_review": "pending"
 }

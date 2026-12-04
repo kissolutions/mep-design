@@ -34,6 +34,14 @@ Room, fixture and equipment attributes belong in their applicable engineering ta
 7. Publish a What changed synopsis and a What may be impacted synopsis, including potential effects that still need confirmation. Locate the first meaningful change to project data and record New Info at that scope. Assess other playbooks' inputs, assumptions, calculations and outputs, then record Impacted with reasons where appropriate. A changed calculation can require a rerun while a checked device selection remains suitable. Independent work retains its recorded progress.
 8. Save the EDR and affected work products, update the adopting project's Project State Manifest and reconcile registered file observations. Regenerate the dashboard and update the Project Status Log with revisions, open questions and the next action. Keep the assessed synopsis with its source revisions and date. The local-file adapter currently supplies file-level findings; the agent or PE supplies the engineering assessment.
 
+## Identify the project contacts
+
+Read the proposal addressee and organization, project transmittal and available project correspondence. Search authorized Gmail across sent and received messages by project address, aliases and known participants. Open matching conversations, including separate kickoff or authorization threads. Verify the project and scope from the actual message and relevant attachment. A forwarded chain or CC can include people from another job.
+
+Draft a short list for the PE with each person's name, organization, email address, proposed role and basis (for example, proposal addressee or kickoff sender). Include shared and project-specific mailboxes and identify which party uses each. Treat the proposal addressee as the initial financial-client candidate. A consultant forwarding a proposal, an architect directing work and an owner using a job-specific mailbox can have different roles.
+
+Use CHARTER’s **CONTACTS AWAITING PE REVIEW** for unresolved identities. The PE confirms the financial client (the party billed), its contact and address, and the owner, architect and other relevant roles. One person can hold several roles. Record confirmed identities in the corresponding Charter fields and project-specific addresses with their role. For existing EDRs, add missing labels in unused Charter rows without overwriting project-specific entries. If email access or role evidence is incomplete, record the gap for PE review and continue intake. Keep commercial terms, financial references and links to financial correspondence in the private finance context.
+
 ## RFI escalation
 
 The default home for an unresolved engineering concern is ISSUES. Missing information, a validation finding or uncertainty encountered by an agent does not automatically create an RFI entry or draft.
