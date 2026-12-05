@@ -6,7 +6,7 @@ page_status: draft
 
 # Find or create a project Slack channel
 
-Run during S1 or when resuming a project with no verified channel link. Use the project name, site address or job number, known aliases, and intended Slack workspace. The outcome is a verified channel link or an open setup finding.
+Run during Project Space Setup PS3 or when resuming a project with no verified channel link. Use the project name, site address or job number, known aliases, and intended Slack workspace. The outcome is a verified channel link or an open setup finding.
 
 1. **Check the recorded link.** If the Project Charter, Project Status Log or project index already names a channel, verify that it opens in the intended workspace and belongs to this project.
 2. **Search for variations.** Search channels by the project name, its hyphenated form and distinctive terms, each in separate searches as needed. Try the street number, street or site name, city, job number, abbreviations and known spelling variants. Search public and accessible private channels and include archived results. For example, the 312 Cosby Cstore (Winder) search can use `cosby`, `crosby` and `winder` and finds `#312-cosby-cstore-winder`.
