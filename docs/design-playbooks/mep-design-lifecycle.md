@@ -10,35 +10,46 @@ decision_axes: [project_intake, room_source, discipline_handoff, milestone_accep
 
 # MEP Design lifecycle
 
-This draft defines the initial MEP workflow and proposed skills. Preserve process step IDs when refining the procedures. Start at S1 on a new project. On an existing project, read the Project Status Log and verify the current source and work-product revisions before resuming the relevant step.
+This draft defines the initial MEP workflow and proposed skills. Preserve process step IDs when refining the procedures. Start at PS1 on a new project. On an existing project, read the Project Status Log and verify the current source and work-product revisions before resuming the relevant step.
 
 ```mermaid
 flowchart TD
-    Start["S1–S3 · Project setup"] --> Revit["S4–S12 · Revit path"]
+    Start["PS1–PS4 · Project Space Setup"] --> Revit["S4–S12 · Revit path"]
     Start --> CAD["S13 · AutoCAD path"]
     Revit --> Backgrounds["M2 · Initial documentation"]
     CAD --> Backgrounds
-    Backgrounds --> Intake["I1–I2 · Charter and rooms"]
+    Backgrounds --> Setup["Project Design Setup"]
+    Setup --> Intake["I1–I2 · Charter and rooms"]
     Intake --> Mech["Mechanical design"]
     Intake --> Lighting["I3–I12 · Lighting and COMcheck"]
     Intake --> Equipment["E1–E6 · Equipment schedules"]
     Equipment -->|"E5 · Heat-load handoff"| Mech
 ```
 
-Apply [Project Information Intake](processes/project-information-intake-v0.1.md) during S1–S2, I1 and later source updates. It routes durable information into EDR RECORDS, findings into ISSUES and PE-authorized external questions or notices into RFI REGISTER.
+Apply [Project Information Intake](processes/project-information-intake-v0.1.md) during PS4, I1 and later source updates. It routes durable information into EDR RECORDS, findings into ISSUES and PE-authorized external questions or notices into RFI REGISTER.
 
 See the [skill inventory](skill-inventory.md), [lighting and equipment handoffs](../interfaces/discipline-handoffs.md) and [project data space](../engineering-data/project-data-space.md).
 
-## Setup and backgrounds (S1 to S13)
+## Project Space Setup
 
-Project setup recognizes existing folders, sources and completed work. During S1, use [Project Slack channel setup](processes/project-slack-channel-v0.1.md) to find or create the channel and record its link. Revit preparation and CAD background preparation remain manual. S3 uses the active organization's shared financials procedure, with agent source checks and project-lead disposition.
+Run financials, folder setup, Slack and architectural source placement in that order, then continue to S4–S13 for applicable background work. Reuse verified existing records and outputs.
+
+| Step | Action | Completion |
+| --- | --- | --- |
+| PS1 | Run [Financial Startup](processes/project-financial-startup-v0.1.md) using the project name and scope. | Record financial verification success or failure only. Carry it forward to the project record once the folder exists. |
+| PS2 | Verify the existing project folder or create it from the MEP template in the configured client project root. | Verify the folder identity and structure and record the location. |
+| PS3 | [Find or create the Slack channel](processes/project-slack-channel-v0.1.md). | Record **Channel verified** or **Channel created** and save the permalink in the EDR Charter. |
+| PS4 | The PE supplies architectural sources or directs the agent to fetch them. | Place or register the sources, verify governing revisions, and record gaps. |
+
+### Architectural source placement
+
+Check email attachments, Drive folders shared with the team or under Shared with me, Dropbox or other file-sharing links, uploaded folders, and documents held by the PE or at a location the PE identifies. Capture pertinent information directly from emails and proposal scope language for the preliminary Charter. Apply the existing [Project Information Intake](processes/project-information-intake-v0.1.md) source rules and financial privacy boundary. Place received Revit models and Revit exports in `Drawings/Revit/`. Use `Info Xchg - Incoming/` for other received documentation unless an approved source location is already mapped. Record actual locations in the source inventory.
+
+### Background extraction (S4–S13)
 
 | # | Step | Who | Skill | Output |
 | --- | --- | --- | --- | --- |
-| S1 | Copy the MEP template folder into `KIS Engineering/Projects/<client>/`, rename to the project | Project lead | `project-setup` checks it | Project folder |
-| S2 | Place or verify architectural files in `Info Xchg - Incoming/` | Project lead | `project-setup` registers them | Source list with revisions |
-| S3 | Resolve the active org-financials Project Payments register; verify a unique project/scope row and Sales Order X. Invoke Financial Startup when missing, ambiguous or unverified. | Agent checks; project lead disposes | [Financial setup handoff](processes/project-financial-startup-v0.1.md) | Success/failure only for **M1 Sales order validated** |
-| S4 | Select the Revit path when a usable model is available. Store Revit model files and backgrounds exported from Revit in `Drawings/Revit/`, relative to the project root. | Project lead | — | Path recorded |
+| S4 | Select the background extraction route from the architectural source format and the PE’s intended working platform. Confirm which exports are needed. Store Revit model files and backgrounds exported from Revit in `Drawings/Revit/`, relative to the project root. | Project lead | — | Path recorded |
 | S5 | Add and name Rooms. Consider Spaces as needed. | Project lead | `revit-model-prep` checklist | Rooms in the model |
 | S6 | Clean up with Pollination and prepare the load-model handoff (gbXML for TRACE 3D Plus) | Project lead | `revit-model-prep` checklist | Drawings/Revit/ |
 | S7 | Prepare the IFC input for spatial intake (export setup pending) | Project lead | `revit-model-prep` checklist | IFC file |
@@ -49,19 +60,13 @@ Project setup recognizes existing folders, sources and completed work. During S1
 | S12 | Place the floor plan, RCP, site and demo backgrounds into templates | Project lead | `cad-background-prep` checklist | Drawings/Bkgnd/ and M2 evidence |
 | S13 | Place the architect's 2D CAD into the background templates | Project lead | `cad-background-prep` checklist | **M2 Initial documentation complete** (both paths) |
 
-**Revit files and backgrounds:** Store Revit model files and backgrounds exported or pulled from Revit in `Drawings/Revit/`, relative to the project root. At intake, place received Revit models there and record that actual location in the source inventory. Keep other incoming source documents in `Info Xchg - Incoming/`; do not create a second working Revit model location there.
+Finish Project Space Setup with the applicable background evidence for M2. For native Revit this includes the applicable model, sheet and view evidence. For 2D work, include the prepared template backgrounds. Continue with [Project Design Setup](processes/project-design-setup-v0.1.md).
 
-### S1–S3 satisfaction criteria
+For older project records, map former S3 to PS1, former S1 folder work to PS2, and former S2 source placement to PS4. Verify prior evidence against the current criteria. S4–S13 retain their existing IDs.
 
-| Step | What satisfies it | Short result examples |
-| --- | --- | --- |
-| S1 | The correct working project folder is located under the configured client/project root, its identity and usable template structure are checked, and its actual location is recorded. Reuse a satisfactory existing folder; create only what is missing. | Existing folder verified; New folder created and verified |
-| S2 | Received architectural sources are accessible in `Info Xchg - Incoming/` (Revit model files in `Drawings/Revit/`) or their explicitly mapped project location, with source inventory, identifiable revisions and governing-source basis recorded. Record unavailable/unknown sources as findings. Background drawing completion belongs to M2, not this receipt/inventory step. | Received sources registered; Source revision needs review |
-| S3 | The unique project/scope payment row has Sales Order X, or Financial Startup returns Verified. Retain only success/failure. No retained detailed S3 report or designated results folder is required. Delete temporary financial working information after disposition, preserving original financial records. | Financial startup verified; Financial startup not verified |
+## Project Design Information
 
-Record step dispositions under the adopted playbook definition, following the core step directive. These criteria clarify existing S1–S3 meanings without renumbering the steps. Earlier evidence must be checked against these explicit criteria; do not assume prior work was verified.
-
-M2 applies to either background path. A native Revit project completes the gate with the applicable model, sheet and view evidence. For 2D work, include the prepared template backgrounds.
+Incorporate PE-selected go-bys and initialize the applicable schedule templates. Then run the full [Architectural Space Intake](architectural-space-intake.md) and continue with the Charter and rooms steps below. The initialized schedules provide a working structure for later fixture and equipment extraction.
 
 ## Intake and electrical lighting (I1 to I12)
 
@@ -123,7 +128,7 @@ Use M1–M6 as local progression numbers. Use the qualified ID when referring to
 
 | Local | Qualified ID | Name | Evidence to record |
 | --- | --- | --- | --- |
-| M1 | `kis.mep-design:M1` | Sales order validated | Project folder, source inventory and S3 financial-check success/failure returned by org-financials; original financial records remain in their existing systems; no detailed S3 report is retained; project-lead acceptance |
+| M1 | `kis.mep-design:M1` | Sales order validated | Project folder, source inventory and PS1 financial-check success/failure returned by org-financials; original financial records remain in their existing systems; no detailed financial startup report is retained; project-lead acceptance |
 | M2 | `kis.mep-design:M2` | Initial documentation complete | Chosen background path, applicable exports and background revisions, and dispositions for outstanding inputs |
 | M3 | `kis.mep-design:M3` | Rooms complete, disciplines split | Accepted room revision and reviewed scope, open or excluded areas, and mechanical/electrical handoff record |
 | M4 | `kis.mep-design:M4` | Lighting validated | Final PDF printout revisions, validation findings, return-loop dispositions and human acceptance |
