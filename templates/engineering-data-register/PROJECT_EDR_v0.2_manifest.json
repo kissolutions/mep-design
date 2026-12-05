@@ -1,0 +1,44 @@
+{
+  "version": "0.2",
+  "filename": "PROJECT_EDR_v0.2.xlsx",
+  "date": "2026-12-05",
+  "status": "draft template for pilot",
+  "sha256": "d1954f782758cb45d6a5490344b6db2c050719141e69ddd264e177338bccf9b4",
+  "bytes": 86023,
+  "sheets": [
+    "CHARTER",
+    "SCOPES",
+    "REQUIRED DOCS",
+    "QC Criteria",
+    "CA",
+    "Ranges",
+    "Room Manifest",
+    "COMcheck",
+    "ISSUES",
+    "RFI REGISTER",
+    "RECORDS"
+  ],
+  "formula_count": 202,
+  "validation_count": 19,
+  "native_excel_review": "Previous template passed Excel for web smoke test. 2026-12-05 layout (STAKEHOLDERS roles, financials client rows, OTHER STUFF bases, SCOPES second, QC Criteria) was edited by the PE in desktop Excel on the 312 Cosby pilot and blanked offline; blank not yet reopened in Excel.",
+  "management_sheets": [
+    "SCOPES",
+    "ISSUES",
+    "RFI REGISTER",
+    "RECORDS"
+  ],
+  "source_per_commit": "4ce25f0f93f866d5cddbc83dbcea94a9fb9d7053",
+  "scope": "Blank MEP register with four simple lists. No PER progress system.",
+  "excel_for_web_review": {
+    "date": "2026-12-03",
+    "status": "passed smoke test",
+    "report": "tests/EDR_v0.1_EXCEL_WEB_QA.md",
+    "tested_sha256": "bb13cda485153fb7bd5923e4ceb583cd184134356e1d8a2bc65d11f4747aab0a",
+    "applies_to": "v0.1 layout"
+  },
+  "desktop_excel_review": "pending for the blank; layout authored in desktop Excel",
+  "supersedes": {
+    "version": "0.1",
+    "sha256": "a3a5c2c66f98e4d6424f69c99be2b2ae6053c381938de79d76c2c5836d17ff87"
+  }
+}

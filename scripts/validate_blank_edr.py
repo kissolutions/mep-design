@@ -3,9 +3,24 @@ from pathlib import Path
 import sys
 from openpyxl import load_workbook
 
-SHEETS = ['CHARTER', 'REQUIRED DOCS', 'Design Criteria', 'CA', 'Ranges',
-          'Room Manifest', 'COMcheck', 'SCOPES', 'ISSUES', 'RFI REGISTER', 'RECORDS']
+SHEETS = ['CHARTER', 'SCOPES', 'REQUIRED DOCS', 'QC Criteria', 'CA', 'Ranges',
+          'Room Manifest', 'COMcheck', 'ISSUES', 'RFI REGISTER', 'RECORDS']
 LISTS = ['SCOPES', 'ISSUES', 'RFI REGISTER', 'RECORDS']
+# Charter labels in display order. Projects may add rows; the blank must keep these.
+CHARTER_LABELS = [
+    'PROJECT CHARTER', 'PROJECT NAME', 'PROJECT LOCATION', 'MAP LINK', 'PROJECT TAGS',
+    'SQUARE FOOTAGE', 'PROJECT FOLDER', 'SLACK CHANNEL LINK',
+    'STAKEHOLDERS', 'OWNER', 'PROJECT COORDINATOR', 'ARCHITECT', 'MEP', 'STRUCTURAL',
+    'CIVIL', 'GC', 'KITCHEN', 'OTHERS', 'FINANCIALS CLIENT (ORGANIZATION)',
+    'FINANCIALS CLIENT CONTACT', 'FINANCIALS CLIENT EMAIL',
+    'CODE ANALYSIS', 'AHJ', 'CODES',
+    'PROJECT SCOPE', 'OVERALL PROJECT SCOPE', 'M', 'P', 'E', 'T',
+    'OTHER STUFF', 'GO-BY', 'BKGND BASIS', 'CAD BASIS', 'HEAT LOAD BASIS', 'PHOTOMETRICS BASIS']
+RETIRED_CHARTER_LABELS = ['CONTACTS AWAITING PE REVIEW']
+# Prompt text the blank carries in column B, keyed by Charter label.
+CHARTER_DEFAULTS = {
+    'CODES': 'Building\nMechanical\nPlumbing\nFuel Gas\nElectrical\nEnergy Code\nFire Code\nLife Safety Code',
+}
 
 
 def validate(path):
@@ -31,10 +46,12 @@ def validate(path):
             if sheet.title in LISTS:
                 allowed = cell.row <= 4
             elif sheet.title == 'CHARTER':
-                allowed = cell.column == 1
+                label = str(sheet.cell(cell.row, 1).value or '').strip().upper()
+                allowed = cell.column == 1 or (
+                    cell.column == 2 and CHARTER_DEFAULTS.get(label) == cell.value)
             elif sheet.title == 'Ranges':
                 allowed = cell.row <= 8 and cell.column <= 4
-            elif sheet.title in ['REQUIRED DOCS', 'Design Criteria', 'CA']:
+            elif sheet.title in ['REQUIRED DOCS', 'QC Criteria', 'CA']:
                 allowed = cell.row == 1
             elif sheet.title == 'Room Manifest':
                 allowed = cell.row == 5 or cell.coordinate == 'B2'
@@ -43,6 +60,12 @@ def validate(path):
                            or (cell.column == 2 and 6 <= cell.row <= 14))
             if not allowed:
                 findings.append(f'{sheet.title}!{cell.coordinate}: populated project input')
+    labels = [str(c.value).strip().upper() for c in book['CHARTER']['A'] if c.value]
+    if labels != CHARTER_LABELS:
+        findings.append('CHARTER labels differ from the standard layout')
+    for label in RETIRED_CHARTER_LABELS:
+        if label in labels:
+            findings.append(f'CHARTER retains retired row {label}')
     if any('Progress %' in str(c.value) for c in book['SCOPES'][4]):
         findings.append('SCOPES retains a percentage-progress field')
     for name in LISTS:
@@ -61,5 +84,5 @@ def validate(path):
 
 
 if __name__ == '__main__':
-    default = Path(__file__).resolve().parents[1] / 'templates/engineering-data-register/PROJECT_EDR_v0.1.xlsx'
+    default = Path(__file__).resolve().parents[1] / 'templates/engineering-data-register/PROJECT_EDR_v0.2.xlsx'
     raise SystemExit(validate(Path(sys.argv[1]) if len(sys.argv) > 1 else default))
