@@ -43,7 +43,17 @@ A project name, intersection, parcel or project email can provide a provisional 
 
 ### I1.3 · Identify authorities having jurisdiction and establish the code basis
 
-Use the site to check official jurisdiction maps, permit portals and utility service-area or connection records. Record the agency or provider, responsibility, area served and supporting source for each applicable scope. Check building and trade permits, fire, health, water, wastewater and other serving utilities as applicable. A city may handle building permits while a county or utility district controls wastewater discharge. Verify each independently of the postal city.
+Use the work-site address or parcel to check the following responsibilities. For each applicable row, record the office or provider under its actual local name, its responsibility at the site and the official source that confirms coverage. Use jurisdiction maps, permit portals and utility service or connection records. Several rows may name the same organization. Verify coverage for each responsibility independently.
+
+| Responsibility | Intake lookup |
+| --- | --- |
+| Building permitting and plan review | Start with the city. Look for the office that reviews construction plans and issues permits, including departments called Building Permitting, Building Construction or Development Services. Verify that it serves the parcel and identify which trade permits it handles. If the city has no reviewing department or the parcel is outside its jurisdiction, check the county and verify who performs review there. Keep the reviewer unresolved if the available evidence does not establish one. |
+| Wastewater | Identify the sewer service provider and the office responsible for pretreatment or discharge approval if different. For foodservice, check its grease-interceptor requirements. |
+| Fire Marshal | Identify the fire prevention or Fire Marshal’s office responsible for fire plan review at the site. |
+| Health Department | Check the responsible health plan-review office only for foodservice projects, including restaurants and convenience stores with foodservice. Mark this row not applicable when the project has no foodservice scope. If the scope is unclear, confirm it during Charter intake. |
+| Electrical utility | Identify the electric distribution utility serving the site and locate its service requirements. |
+| Water authority | Identify the potable-water provider serving the site and locate its connection requirements. Verify water service separately from wastewater service. |
+
 **Verify the design criteria.** For each applicable discipline record the adopted code and edition, amendments, effective date and applicable permit-date basis. Check published local ordinances, agency design manuals, utility standards and permit application requirements. For food service, check plumbing, wastewater or pretreatment, and health requirements for grease interceptors. Capture the prescribed sizing method and inputs, minimum capacity, required schedule information or approval procedure where specified. Cite the document, revision and section. Carry unresolved criteria or conflicting sources into ISSUES for disposition before the affected sizing or design starts.
 
 Summarize the authorities by scope and the applicable codes under CHARTER’s CODE ANALYSIS. Link each entry to its source-backed requirement in RECORDS. Release code-dependent design for each scope once its site, authority and governing criteria are verified. Use those records to fill the standard title block, code summary, boxed notes and sizing or schedule notes. Include sheet or note references and enter calculated sizes once the inputs and calculations are available.
