@@ -15,6 +15,4 @@ Start from the registered architectural sources and applicable background export
 
 The CAD Basis describes the working design platform. An architectural Revit model can supply backgrounds to an AutoCAD project.
 
-For 312 Cosby, the PE-provided values are **AutoCAD**, **Trane TRACE 3D Plus**, and **None**, respectively.
-
 Hand off next to [Project Design Information](../mep-design-lifecycle.md#project-design-information). Incorporate the PE-selected go-bys, initialize the applicable schedules, and then run full architectural intake.
