@@ -23,6 +23,8 @@ Identify the project's authoritative EDR workbook and revision. Use its CHARTER,
 
 Room, fixture and equipment attributes belong in their applicable engineering tables or manifests. Use RECORDS for the durable statements and decisions needed to interpret them. Link an existing record instead of creating a new row for every repeated value or every field in a schedule.
 
+Begin design intake with the site identification from [Project Design Setup S0](project-design-setup-v0.1.md). Compare new address, parcel, permit and utility evidence with the current CHARTER and linked RECORDS. When the site or authority changes, trace the affected code decisions, calculations, title blocks, boxed notes and schedules through the reconciliation steps below.
+
 ## Intake method
 
 1. Read the current Project Status Log, adopted source revisions and protected decisions. Register the incoming file, conversation or observation with its date/revision, origin, locator and authority in the existing project inventory. Identify the scope covered and any unavailable sources.
