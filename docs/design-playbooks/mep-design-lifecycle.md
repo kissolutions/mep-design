@@ -14,12 +14,15 @@ This draft defines the initial MEP workflow and proposed skills. Preserve proces
 
 ```mermaid
 flowchart TD
-    Start["PS1–PS4 · Project Space Setup"] --> Revit["S4–S12 · Revit path"]
-    Start --> CAD["S13 · AutoCAD path"]
-    Revit --> Backgrounds["M2 · Initial documentation"]
-    CAD --> Backgrounds
-    Backgrounds --> Setup["Project Design Setup"]
-    Setup --> Intake["I1–I2 · Charter and rooms"]
+    Start["Project Space Setup · PS1–PS4"] --> BG["MEP Backgrounds Setup · S4 route selection"]
+    BG --> RV["Revit source · S5–S10"]
+    RV -->|AutoCAD backgrounds needed| Export["S11–S12 · Export and place backgrounds"]
+    RV -->|Native Revit design| Gate["M2 · Initial documentation"]
+    Export --> Gate
+    BG --> DWG["Architectural CAD · S13"]
+    DWG --> Gate
+    Gate --> Setup["Project Design Setup · Basis, working files, go-bys and schedules"]
+    Setup --> Intake["Project Design Intake · I1–I2"]
     Intake --> Mech["Mechanical design"]
     Intake --> Lighting["I3–I12 · Lighting and COMcheck"]
     Intake --> Equipment["E1–E6 · Equipment schedules"]
@@ -32,7 +35,7 @@ See the [skill inventory](skill-inventory.md), [lighting and equipment handoffs]
 
 ## Project Space Setup
 
-Run financials, folder setup, Slack and architectural source placement in that order, then continue to S4–S13 for applicable background work. Reuse verified existing records and outputs.
+Run financials, folder setup, Slack and architectural source placement in that order, then hand the registered source set to MEP Backgrounds Setup. Reuse verified existing records and outputs.
 
 | Step | Action | Completion |
 | --- | --- | --- |
@@ -45,7 +48,9 @@ Run financials, folder setup, Slack and architectural source placement in that o
 
 Check email attachments, Drive folders shared with the team or under Shared with me, Dropbox or other file-sharing links, uploaded folders, and documents held by the PE or at a location the PE identifies. Capture pertinent information directly from emails and proposal scope language for the preliminary Charter. Apply the existing [Project Information Intake](processes/project-information-intake-v0.1.md) source rules and financial privacy boundary. Place received Revit models and Revit exports in `Drawings/Revit/`. Use `Info Xchg - Incoming/` for other received documentation unless an approved source location is already mapped. Record actual locations in the source inventory.
 
-### Background extraction (S4–S13)
+## MEP Backgrounds Setup
+
+Start at S4 with the registered architectural sources. For Revit sources use S5–S10 as applicable. Include S11–S12 when the design team needs CAD backgrounds from Revit. For architect-supplied CAD, follow S13. Where sources differ by area, record the applicable route and governing revision for each area.
 
 | # | Step | Who | Skill | Output |
 | --- | --- | --- | --- | --- |
@@ -58,24 +63,33 @@ Check email attachments, Drive folders shared with the team or under Shared with
 | S10 | Confirm IFC coverage for spatial data, equipment families and quantities | Project lead | `revit-model-prep` checklist | IFC file (see [export options](../governance-and-doctrine/open-decisions.md#ifc-export-setups)) |
 | S11 | Export 2D CAD backgrounds from Revit (2D CAD workflow only); store the exported backgrounds in `Drawings/Revit/` | Project lead | `cad-background-prep` checklist | `Drawings/Revit/` background exports |
 | S12 | Place the floor plan, RCP, site and demo backgrounds into templates | Project lead | `cad-background-prep` checklist | Drawings/Bkgnd/ and M2 evidence |
-| S13 | Place the architect's 2D CAD into the background templates | Project lead | `cad-background-prep` checklist | **M2 Initial documentation complete** (both paths) |
+| S13 | Place the architect's 2D CAD into the background templates | Project lead | `cad-background-prep` checklist | Prepared CAD backgrounds |
 
-Finish Project Space Setup with the applicable background evidence for M2. For native Revit this includes the applicable model, sheet and view evidence. For 2D work, include the prepared template backgrounds. Continue with [Project Design Setup](processes/project-design-setup-v0.1.md).
+Finish MEP Backgrounds Setup with the applicable background evidence for M2. For native Revit this includes the applicable model, sheet and view evidence. For 2D work, include the prepared template backgrounds. Continue with [Project Design Setup](processes/project-design-setup-v0.1.md).
 
-For older project records, map former S3 to PS1, former S1 folder work to PS2, and former S2 source placement to PS4. Verify prior evidence against the current criteria. S4–S13 retain their existing IDs.
+For older project records, map former S3 to PS1, former S1 folder work to PS2, and former S2 source placement to PS4. Verify prior evidence against the current criteria. S4–S13 moved from Project Space Setup to MEP Backgrounds Setup with their IDs and M2 evidence intact. Reconcile existing results by step and source revision.
 
-## Project Design Information
+## Project Design Setup
 
-Incorporate PE-selected go-bys and initialize the applicable schedule templates. Then run the full [Architectural Space Intake](architectural-space-intake.md) and continue with the Charter and rooms steps below. The initialized schedules provide a working structure for later fixture and equipment extraction.
+Follow [Project Design Setup](processes/project-design-setup-v0.1.md) to confirm the design basis, prepare working files, incorporate go-bys and initialize schedules.
 
-## Intake and electrical lighting (I1 to I12)
+<a id="project-design-information"></a>
 
-After I2, mechanical and electrical consume the accepted room set. Repeat I4–I8 until the reviewed zone design satisfies the applicable checks before placing devices on the plans. Every later lighting change returns to I5.
+## Project Design Intake
+
+Run I1 for Charter and source reconciliation and I2 using the full [Architectural Space Intake](architectural-space-intake.md). At M3, hand the accepted rooms to the discipline workflows.
 
 | # | Step | Who | Skill | Output |
 | --- | --- | --- | --- | --- |
 | I1 | Identify project contacts and project-specific email addresses for PE role confirmation, including the financial client. Record project context in CHARTER, durable statements in RECORDS and consequential findings in ISSUES. Apply the RFI escalation rule. | Agent drafts, project lead confirms | [Information and Charter intake](processes/project-information-intake-v0.1.md) | EDR CHARTER, SCOPES, RECORDS and ISSUES; authorized RFIs as applicable |
 | I2 | Use Revit Rooms identified at S5 and exported to IFC at S7, or apply the PDF room-identification rules for drawing-governed areas | Agent prepares, project lead accepts | [Room Manifest](processes/room-manifest-v0.1.md) | EDR Room Manifest and **M3 Rooms complete, disciplines split** |
+ 
+## Electrical lighting (I3 to I12)
+
+Repeat I4–I8 until the reviewed zone design satisfies the applicable checks before placing devices on the plans. Every later lighting change returns to I5.
+
+| # | Step | Who | Skill | Output |
+| --- | --- | --- | --- | --- |
 | I3 | Record building information, spaces and COMcheck project inputs | Agent | `energy-code-intake` | EDR COMcheck tab |
 | I4 | Set the energy-code room type for each room | Agent prepares, project lead reviews | `energy-code-by-room` | Zone manifest |
 | I5 | Set subzone requirements (daylight, occupancy, time switch) and draw their geometry | Agent prepares, project lead reviews | `energy-code-by-room` | Zone manifest with subzones; no fixtures needed |
