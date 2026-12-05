@@ -6,7 +6,7 @@ page_status: draft
 
 # PROC-MEP-INFORMATION-INTAKE v0.1
 
-Use at project setup, I1 Charter intake, and whenever new or revised information arrives. This procedure routes source information into the EDR and identifies affected engineering work. The room, lighting and equipment playbooks continue to govern their detailed extraction and verification.
+Use at project setup, I1 Project Charter Setup, and whenever new or revised information arrives. This procedure routes source information into the EDR and identifies affected engineering work. The room, lighting and equipment playbooks continue to govern their detailed extraction and verification.
 
 ## Working records
 
@@ -23,7 +23,32 @@ Identify the project's authoritative EDR workbook and revision. Use its CHARTER,
 
 Room, fixture and equipment attributes belong in their applicable engineering tables or manifests. Use RECORDS for the durable statements and decisions needed to interpret them. Link an existing record instead of creating a new row for every repeated value or every field in a schedule.
 
-Begin design intake with the site identification from [Project Design Setup S0](project-design-setup-v0.1.md). Compare new address, parcel, permit and utility evidence with the current CHARTER and linked RECORDS. When the site or authority changes, trace the affected code decisions, calculations, title blocks, boxed notes and schedules through the reconciliation steps below.
+## I1 · Project Charter Setup
+
+Start with the preliminary Charter and source inventory assembled during project setup. Follow these steps in order. The workbook displays Basic Project Info first so readers can identify the project at a glance.
+
+### I1.1 · Identify stakeholders
+
+Collect names and email addresses from the proposal, transmittals and project-related Gmail messages. Include shared or project-specific addresses. Show the organization when it is already evident. Combine repeat appearances of the same address and keep distinct addresses visible.
+
+Present the list to the PE using CHARTER’s **CONTACTS AWAITING PE REVIEW**. Leave role assignment to the PE. File PE-confirmed organizations and contacts in the **Stakeholder** section immediately below Basic Project Info. Use the existing owner, architect, structural, civil, GC and other role rows. Keep the financial client and project-specific email in their designated Charter fields. Intake can continue while the list awaits review.
+
+For existing EDRs, add missing labels in unused Charter rows. Keep commercial terms, financial references and links to financial correspondence in the private finance context.
+
+### I1.2 · Establish basic project information and identify the site
+
+Read the architectural cover sheet, title blocks and site plan alongside correspondence about this project from the identified stakeholders. Populate CHARTER with the project name, work-site address (including building or suite), map link and square footage. Record the source sheet and revision or email date and sender. Identify which building, tenant area or phase the square footage covers. Distinguish the work site from billing and contact addresses.
+
+A project name, intersection, parcel or project email can provide a provisional site before drawings arrive. Preserve the source and reconcile it against the architectural set. An ambiguous location can support preliminary research. Confirm the parcel or service location before adopting site-specific requirements.
+
+### I1.3 · Identify authorities having jurisdiction and establish the code basis
+
+Use the site to check official jurisdiction maps, permit portals and utility service-area or connection records. Record the agency or provider, responsibility, area served and supporting source for each applicable scope. Check building and trade permits, fire, health, water, wastewater and other serving utilities as applicable. A city may handle building permits while a county or utility district controls wastewater discharge. Verify each independently of the postal city.
+**Verify the design criteria.** For each applicable discipline record the adopted code and edition, amendments, effective date and applicable permit-date basis. Check published local ordinances, agency design manuals, utility standards and permit application requirements. For food service, check plumbing, wastewater or pretreatment, and health requirements for grease interceptors. Capture the prescribed sizing method and inputs, minimum capacity, required schedule information or approval procedure where specified. Cite the document, revision and section. Carry unresolved criteria or conflicting sources into ISSUES for disposition before the affected sizing or design starts.
+
+Summarize the authorities by scope and the applicable codes under CHARTER’s CODE ANALYSIS. Link each entry to its source-backed requirement in RECORDS. Release code-dependent design for each scope once its site, authority and governing criteria are verified. Use those records to fill the standard title block, code summary, boxed notes and sizing or schedule notes. Include sheet or note references and enter calculated sizes once the inputs and calculations are available.
+
+On later intake, compare new address, parcel, permit and utility evidence with the accepted basis. Trace changes through affected calculations, drawing notes and schedules using the reconciliation method below.
 
 ## Intake method
 
@@ -35,14 +60,6 @@ Begin design intake with the site identification from [Project Design Setup S0](
 6. Apply the RFI escalation rule below. Reuse an existing Issue or RFI when the incoming information addresses the same concern. Preserve independent Issue and RFI dispositions and cross-reference their IDs in the available notes/remarks fields.
 7. Publish a What changed synopsis and a What may be impacted synopsis, including potential effects that still need confirmation. Locate the first meaningful change to project data and record New Info at that scope. Assess other playbooks' inputs, assumptions, calculations and outputs, then record Impacted with reasons where appropriate. A changed calculation can require a rerun while a checked device selection remains suitable. Independent work retains its recorded progress.
 8. Save the EDR and affected work products, update the adopting project's Project State Manifest and reconcile registered file observations. Regenerate the dashboard and update the Project Status Log with revisions, open questions and the next action. Keep the assessed synopsis with its source revisions and date. The local-file adapter currently supplies file-level findings; the agent or PE supplies the engineering assessment.
-
-## Identify the project contacts
-
-Collect names and email addresses from the proposal, transmittals and project-related Gmail messages. Include shared or project-specific addresses. Show the organization when it is already evident. Combine repeat appearances of the same address and keep distinct addresses visible.
-
-Present the list to the PE using CHARTER’s **CONTACTS AWAITING PE REVIEW**. Leave role assignment to the PE. Enter the financial client, owner, architect and project-specific addresses in their Charter fields as the PE identifies them. Intake can continue while the list awaits review.
-
-For existing EDRs, add missing labels in unused Charter rows. Keep commercial terms, financial references and links to financial correspondence in the private finance context.
 
 ## RFI escalation
 

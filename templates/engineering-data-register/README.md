@@ -13,7 +13,7 @@ The EDR adds four simple registers from the controls PER format.
 
 These are editable lists. The EDR has no work-package progress sheets, progress dashboards or automatic progress rollups. SCOPES omits the PER's percentage-progress column. Optional WP reference columns accept text when a larger project already has those identifiers. The PER-only WP dropdown is omitted. Source and related-record references are recorded in the four lists.
 
-CHARTER retains the project identity, contacts, code basis and M/P/E/T scope layout. Custom project rows and sections can be added. It supplies project information to the [core Project Dashboard](https://github.com/kissolutions/knowledgebase_wikijs/tree/main/templates/project-dashboard). The full charter and engineering data remain in Excel.
+CHARTER opens with Basic Project Info, followed immediately by STAKEHOLDER with the existing project role rows. CODE ANALYSIS holds the AHJ and code summary. Existing workbooks can reuse their CONTACTS section in place. Custom project rows and sections can be added. It supplies project information to the [core Project Dashboard](https://github.com/kissolutions/knowledgebase_wikijs/tree/main/templates/project-dashboard). The full charter and engineering data remain in Excel.
 
 The remaining starter sheets retain the former OIL roles for REQUIRED DOCS, Design Criteria, CA, dropdown Ranges, Room Manifest and COMcheck inputs. Room Manifest retains the 37 existing header fields. COMcheck is a blank layout for project settings, areas, fixture definitions and assignments. The COMcheck importer requires remapping to this finalized EDR layout before use. Previously populated project workbooks remain in project storage. This release initializes new projects.
 

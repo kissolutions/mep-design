@@ -71,17 +71,17 @@ For older project records, map former S3 to PS1, former S1 folder work to PS2, a
 
 ## Project Design Setup
 
-Follow [Project Design Setup](processes/project-design-setup-v0.1.md) starting with S0 to identify the site, reviewing authorities and governing codes. Use the verified basis in the title block, standard notes and schedules. Release each scope for code-dependent design when its governing basis is verified.
+Follow [Project Design Setup](processes/project-design-setup-v0.1.md) to prepare the working files, standard drawing blocks and schedules.
 
 <a id="project-design-information"></a>
 
 ## Project Design Intake
 
-At I1, reconcile the site and governing basis established in Project Design Setup against the current architectural sources. Run I1 for Charter and source reconciliation and I2 using the full [Architectural Space Intake](architectural-space-intake.md). At M3, hand the accepted rooms to the discipline workflows.
+I1 Project Charter Setup develops the preliminary Charter in three steps. It identifies stakeholders, establishes basic project information and the site, then verifies authorities and governing codes by scope. Reuse any site or authority evidence previously recorded at Design Setup S0. I2 follows the full [Architectural Space Intake](architectural-space-intake.md). At M3, hand the accepted rooms to the discipline workflows.
 
 | # | Step | Who | Skill | Output |
 | --- | --- | --- | --- | --- |
-| I1 | Identify project contacts and project-specific email addresses for PE role confirmation, including the financial client. Record project context in CHARTER, durable statements in RECORDS and consequential findings in ISSUES. Apply the RFI escalation rule. | Agent drafts, project lead confirms | [Information and Charter intake](processes/project-information-intake-v0.1.md) | EDR CHARTER, SCOPES, RECORDS and ISSUES; authorized RFIs as applicable |
+| I1 | **Project Charter Setup**. Identify stakeholders, extract basic project information from architectural sources and stakeholder correspondence, then verify the site-specific AHJs and code basis. | Agent drafts, project lead confirms | [Information and Charter intake](processes/project-information-intake-v0.1.md) | EDR CHARTER, SCOPES, RECORDS and ISSUES; authorized RFIs as applicable |
 | I2 | Use Revit Rooms identified at S5 and exported to IFC at S7, or apply the PDF room-identification rules for drawing-governed areas | Agent prepares, project lead accepts | [Room Manifest](processes/room-manifest-v0.1.md) | EDR Room Manifest and **M3 Rooms complete, disciplines split** |
  
 ## Electrical lighting (I3 to I12)
