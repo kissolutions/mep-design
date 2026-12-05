@@ -21,7 +21,7 @@ flowchart TD
     Export --> Gate
     BG --> DWG["Architectural CAD · S13"]
     DWG --> Gate
-    Gate --> Setup["Project Design Setup · Basis, working files, go-bys and schedules"]
+    Gate --> Setup["Project Design Setup · Site, authorities, codes and working files"]
     Setup --> Intake["Project Design Intake · I1–I2"]
     Intake --> Mech["Mechanical design"]
     Intake --> Lighting["I3–I12 · Lighting and COMcheck"]
@@ -71,13 +71,13 @@ For older project records, map former S3 to PS1, former S1 folder work to PS2, a
 
 ## Project Design Setup
 
-Follow [Project Design Setup](processes/project-design-setup-v0.1.md) to confirm the design basis, prepare working files, incorporate go-bys and initialize schedules.
+Follow [Project Design Setup](processes/project-design-setup-v0.1.md) starting with S0 to identify the site, reviewing authorities and governing codes. Use the verified basis in the title block, standard notes and schedules. Release each scope for code-dependent design when its governing basis is verified.
 
 <a id="project-design-information"></a>
 
 ## Project Design Intake
 
-Run I1 for Charter and source reconciliation and I2 using the full [Architectural Space Intake](architectural-space-intake.md). At M3, hand the accepted rooms to the discipline workflows.
+At I1, reconcile the site and governing basis established in Project Design Setup against the current architectural sources. Run I1 for Charter and source reconciliation and I2 using the full [Architectural Space Intake](architectural-space-intake.md). At M3, hand the accepted rooms to the discipline workflows.
 
 | # | Step | Who | Skill | Output |
 | --- | --- | --- | --- | --- |
